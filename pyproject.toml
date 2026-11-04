@@ -1,0 +1,175 @@
+# pyproject.toml — The modern Python project manifest.
+#
+# This single file replaces the old combination of:
+#   setup.py + setup.cfg + requirements.txt
+#
+# It tells Python packaging tools (pip, build, uv, etc.) everything
+# they need to know about this project: its name, version, dependencies,
+# and development tools.
+#
+# Format: TOML (Tom's Obvious, Minimal Language) — like a cleaner INI file.
+
+# ---------------------------------------------------------------------------
+# BUILD SYSTEM
+# ---------------------------------------------------------------------------
+# This tells pip *which tool* should be used to build/install this project.
+# "hatchling" is a modern, lightweight build backend — the default for Hatch.
+[build-system]
+requires      = ["hatchling"]
+build-backend = "hatchling.build"
+
+# ---------------------------------------------------------------------------
+# PROJECT METADATA
+# ---------------------------------------------------------------------------
+[project]
+name        = "production-rag"
+version     = "0.1.0"
+description = "A production-grade Retrieval-Augmented Generation system built from scratch."
+readme      = "README.md"
+
+# Restrict which Python versions this project supports.
+requires-python = ">=3.13"
+
+# ---------------------------------------------------------------------------
+# RUNTIME DEPENDENCIES
+# ---------------------------------------------------------------------------
+# These are installed automatically when someone does `pip install .`
+# Pin to minimum versions (>=) rather than exact versions (==) so the
+# resolver can pick the newest compatible set.
+dependencies = [
+    # --- Document Ingestion ---
+    # pypdf: Pure-Python PDF reader. Extracts text page-by-page from .pdf files.
+    # "Pure Python" means no C compiler or system libraries are needed to install it.
+    "pypdf>=4.3",
+
+    # markdown-it-py: Parses Markdown files into structured tokens so we can
+    # strip formatting syntax (like **bold** or # heading) and get clean plain text.
+    "markdown-it-py>=3.0",
+
+    # --- Tokenization & Chunking ---
+    # tiktoken: OpenAI's tokenizer library. A "token" is roughly 4 characters or
+    # 3/4 of a word. We use this to count tokens accurately so our chunks stay
+    # within the 500-800 token target.
+    "tiktoken>=0.7",
+
+    # --- Embeddings ---
+    # sentence-transformers: A library of pre-trained models that convert text
+    # into embedding vectors. We'll use "all-MiniLM-L6-v2", a small but capable
+    # model that runs locally — no API key or internet needed at inference time.
+    "sentence-transformers>=3.1",
+
+    # torch: PyTorch — the deep learning framework that sentence-transformers
+    # uses under the hood to run the neural network.
+    "torch>=2.3",
+
+    # --- Vector Store ---
+    # chromadb: An open-source vector database. It stores our text chunks and
+    # their embedding vectors on disk, then lets us search for the most similar
+    # vectors using approximate nearest-neighbor algorithms.
+    "chromadb>=0.5",
+
+    # --- LLM Integration ---
+    # google-generativeai: Official Python SDK for Google's Gemini models.
+    # Gemini has a free tier (generous daily limits) — ideal for a learning project.
+    # To use OpenAI instead, swap this for: openai>=1.40
+    "google-generativeai>=0.8",
+
+    # --- Configuration & Secrets ---
+    # python-dotenv: Reads key=value pairs from a .env file and loads them into
+    # the process's environment variables. This keeps secrets out of source code.
+    "python-dotenv>=1.0",
+
+    # pydantic: Data validation library. Define a Python class with type hints
+    # and Pydantic will validate that all values are the correct types at runtime.
+    "pydantic>=2.8",
+
+    # pydantic-settings: Extension of Pydantic that reads settings from
+    # environment variables and .env files into a validated Pydantic model.
+    "pydantic-settings>=2.4",
+
+    # --- Developer Experience ---
+    # rich: Makes terminal output beautiful — colored text, tables, spinners,
+    # progress bars. Useful for seeing what the ingestion pipeline is doing.
+    "rich>=13.8",
+
+    # loguru: A much friendlier logging library than Python's built-in `logging`.
+    # One-line setup, automatic formatting, colored output, and easy log levels.
+    "loguru>=0.7",
+]
+
+# ---------------------------------------------------------------------------
+# OPTIONAL DEPENDENCIES  (installed with: pip install ".[dev]")
+# ---------------------------------------------------------------------------
+[project.optional-dependencies]
+dev = [
+    # pytest: The industry-standard Python test runner.
+    "pytest>=8.3",
+
+    # pytest-cov: A pytest plugin that measures "code coverage" — what percentage
+    # of your source lines were actually executed by your tests.
+    "pytest-cov>=5.0",
+
+    # ruff: An extremely fast Python linter and formatter written in Rust.
+    # It replaces flake8 (lint), black (format), and isort (import sorting)
+    # with a single tool and a single config section below.
+    "ruff>=0.6",
+
+    # mypy: A static type checker. It reads your Python type annotations
+    # (e.g., def load(path: str) -> list[str]) and warns you about type mismatches
+    # without running the code.
+    "mypy>=1.11",
+
+    # ipykernel: Registers this venv as a Jupyter kernel, so you can use
+    # Jupyter notebooks inside your virtual environment for quick experiments.
+    "ipykernel>=6.29",
+]
+
+# ---------------------------------------------------------------------------
+# TOOL: RUFF (Linter + Formatter)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+# Which files/folders to check
+src = ["src"]
+
+# Target Python version for syntax checks
+target-version = "py313"
+
+# Maximum line length before ruff wraps or warns
+line-length = 100
+
+[tool.ruff.lint]
+# Enable these rule sets:
+#   E, W  = pycodestyle (PEP 8 style)
+#   F     = Pyflakes (undefined names, unused imports)
+#   I     = isort (import order)
+#   UP    = pyupgrade (modernize Python syntax)
+#   B     = flake8-bugbear (common bugs and design problems)
+select = ["E", "W", "F", "I", "UP", "B"]
+
+# ---------------------------------------------------------------------------
+# TOOL: MYPY (Static Type Checker)
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version     = "3.13"
+strict             = true   # Enable all optional error checks
+ignore_missing_imports = true  # Don't fail on third-party libs without type stubs
+
+# ---------------------------------------------------------------------------
+# TOOL: PYTEST
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+# Where to find tests
+testpaths = ["tests"]
+
+# Extra flags applied to every test run:
+#   -v         = verbose output (show each test name)
+#   --tb=short = show short tracebacks on failure
+addopts = "-v --tb=short"
+
+# ---------------------------------------------------------------------------
+# TOOL: HATCH (tells hatchling where source code lives)
+# ---------------------------------------------------------------------------
+[tool.hatch.build.targets.wheel]
+# The src/ layout means our package is at src/rag/, not rag/ at the root.
+# This line tells the build tool to look inside src/ for packages to include.
+packages = ["src/rag"]

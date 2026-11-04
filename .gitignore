@@ -1,0 +1,97 @@
+# .gitignore — Tells Git which files and folders to NEVER track.
+#
+# Why this matters: Some files (secrets, compiled bytecode, large model caches)
+# should never be committed to version control. This file prevents accidents.
+
+# ---------------------------------------------------------------------------
+# PYTHON
+# ---------------------------------------------------------------------------
+
+# Compiled bytecode — Python creates these automatically for speed.
+# They are machine-specific and can always be regenerated; never commit them.
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extension shared objects (built by Cython or C modules)
+*.so
+
+# Distribution / build artifacts
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ---------------------------------------------------------------------------
+# VIRTUAL ENVIRONMENT
+# ---------------------------------------------------------------------------
+
+# The .venv folder contains all installed packages (can be gigabytes!).
+# Anyone cloning the repo recreates it with `pip install -e ".[dev]"`.
+.venv/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# SECRETS & ENVIRONMENT
+# ---------------------------------------------------------------------------
+
+# CRITICAL: Never commit real API keys or passwords.
+# The .env.example file (which has NO real values) IS committed instead.
+.env
+
+# ---------------------------------------------------------------------------
+# CHROMADB (Vector Database)
+# ---------------------------------------------------------------------------
+
+# ChromaDB creates this folder at runtime to persist vectors on disk.
+# It can be large and is always regeneratable by re-running ingestion.
+chroma_db/
+
+# ---------------------------------------------------------------------------
+# TOOL CACHES
+# ---------------------------------------------------------------------------
+
+# mypy type-checker cache
+.mypy_cache/
+
+# ruff linter cache
+.ruff_cache/
+
+# pytest cache
+.pytest_cache/
+
+# ---------------------------------------------------------------------------
+# JUPYTER NOTEBOOKS
+# ---------------------------------------------------------------------------
+
+# Notebook checkpoint files are auto-generated; don't track them.
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# IDE & EDITOR
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# OS-GENERATED
+# ---------------------------------------------------------------------------
+.DS_Store         # macOS folder metadata
+Thumbs.db         # Windows thumbnail cache
+desktop.ini       # Windows folder settings
+
+# ---------------------------------------------------------------------------
+# MACHINE LEARNING ARTIFACTS
+# ---------------------------------------------------------------------------
+
+# Sentence Transformers downloads model weights to a cache folder.
+# These can be hundreds of MB — don't commit them.
+# (The cache is usually in ~/.cache/huggingface/ but just in case)
+models/
+*.bin
+*.pt
+*.safetensors
