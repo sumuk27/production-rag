@@ -1,35 +1,19 @@
+
 """
-src/rag/ingestion/pdf_loader.py — Extract text from PDF files.
+PDF Loader — Extract text and metadata from PDF documents.
 
-WHAT IS A PDF?
---------------
-A PDF (Portable Document Format) is NOT plain text. It's a binary format
-that describes exactly WHERE on a page each character should be drawn.
-You can't just open it with open() — you need a library to decode it.
+Responsibilities:
+1. Validate the PDF file path.
+2. Open and read the PDF safely.
+3. Detect password-protected PDFs.
+4. Extract text page by page.
+5. Skip pages without extractable text.
+6. Preserve source and page metadata.
 
-HOW pypdf WORKS:
-----------------
-pypdf reads the binary PDF structure, extracts all the text content from
-each page, and returns it as Python strings. It handles:
-  - Multi-column layouts (imperfectly — PDFs are hard)
-  - Tables (as raw text, without structure)
-  - Headers and footers (included in the extracted text)
-
-LIMITATIONS:
-------------
-- Scanned PDFs (images of text): pypdf cannot read these — you'd need OCR
-  (Optical Character Recognition) via a library like pytesseract.
-- Complex tables: lose their structure and become messy text.
-- Mathematical formulas: often extracted as gibberish symbols.
-
-METADATA:
----------
-Alongside the text, we attach "metadata" — information ABOUT the chunk.
-This metadata travels with every chunk through the pipeline and eventually
-appears as citations in the generated answer. Key fields:
-  - source:    the filename (e.g., "machine_learning.pdf")
-  - page:      the page number (1-indexed, human-friendly)
-  - file_path: the full path, useful for debugging
+Phase 1 limitations:
+- Password-protected PDFs are not supported.
+- Scanned PDFs requiring OCR are not supported.
+- Complex tables and mathematical formulas may not extract correctly.
 """
 
 from pathlib import Path
@@ -40,82 +24,127 @@ from pypdf import PdfReader
 
 def load_pdf(path: str | Path) -> list[dict]:
     """
-    Extract text from all pages of a PDF file.
+    Extract text from all readable pages of a PDF file.
 
-    Each page becomes one Document dict. If a page has no extractable
-    text (e.g., it's an image-only page), it is skipped with a warning.
+    Each non-empty page becomes one document dictionary.
 
     Args:
-        path: Path to the .pdf file.
+        path: Path to the PDF file.
 
     Returns:
-        A list of dicts, one per non-empty page:
-        [
-            {
-                "text": "The text content of the page...",
-                "metadata": {
-                    "source":    "filename.pdf",
-                    "page":      1,           # 1-indexed
-                    "file_path": "/absolute/path/to/filename.pdf",
-                }
-            },
-            ...
-        ]
+        A list of dictionaries containing:
+            - text: Extracted page text.
+            - metadata:
+                - source: Original PDF filename.
+                - page: Page number (1-indexed).
+                - file_path: Absolute path to the PDF.
 
     Raises:
-        FileNotFoundError: If the file doesn't exist.
-        pypdf.errors.PdfReadError: If the file is corrupted or encrypted.
+        FileNotFoundError: If the file does not exist.
+        IsADirectoryError: If the path points to a directory.
+        ValueError: If the file is not a PDF or is password-protected.
+        pypdf.errors.PdfReadError: If the PDF cannot be read.
     """
-    path = Path(path).resolve()  # resolve() converts to absolute path
+
+    # ---------------------------------------------------------
+    # STEP 1: VALIDATE THE FILE PATH
+    # ---------------------------------------------------------
+
+    path = Path(path).resolve()
+
+    if not path.exists():
+        raise FileNotFoundError(f"PDF file not found: {path}")
+
+    if not path.is_file():
+        raise IsADirectoryError(
+            f"Expected a PDF file, but received a directory: {path}"
+        )
+
+    if path.suffix.lower() != ".pdf":
+        raise ValueError(
+            f"Expected a .pdf file, but received: {path.name}"
+        )
 
     logger.info(f"Loading PDF: {path.name}")
 
-    # PdfReader opens the file and parses the PDF binary structure.
-    # The context manager (with ... as) ensures the file is closed
-    # properly even if an error occurs halfway through.
-    reader = PdfReader(str(path))
-
-    total_pages = len(reader.pages)
-    logger.debug(f"  Found {total_pages} pages in {path.name}")
+    # ---------------------------------------------------------
+    # STEP 2: OPEN AND READ THE PDF
+    # ---------------------------------------------------------
 
     documents: list[dict] = []
 
-    for page_index, page in enumerate(reader.pages):
-        # page_index is 0-based (first page = 0); we convert to 1-based for humans
-        page_number = page_index + 1
+    # Open the PDF in binary mode.
+    # The context manager automatically closes the file
+    # after extraction, even if an exception occurs.
 
-        # extract_text() does the heavy lifting: decodes the PDF content stream
-        # and returns all text on this page as one big string.
-        raw_text = page.extract_text()
+    with path.open("rb") as pdf_file:
 
-        # Some pages contain no text (e.g., a full-page image or a blank page).
-        # We skip them to avoid adding empty chunks to the pipeline.
-        if not raw_text or not raw_text.strip():
-            logger.warning(f"  Page {page_number}/{total_pages}: no text extracted — skipping")
-            continue
+        reader = PdfReader(pdf_file)
 
-        # Clean up the text slightly:
-        # .strip() removes leading/trailing whitespace
-        # This doesn't do deep cleaning; the chunker handles further normalization.
-        cleaned_text = raw_text.strip()
+        # Password-protected PDFs are outside Phase 1 scope.
+        if reader.is_encrypted:
+            raise ValueError(
+                f"Password-protected PDFs are not supported "
+                f"in Phase 1: {path.name}"
+            )
 
-        documents.append(
-            {
+        total_pages = len(reader.pages)
+
+        logger.debug(
+            f"Found {total_pages} pages in {path.name}"
+        )
+
+        # -----------------------------------------------------
+        # STEP 3: EXTRACT TEXT FROM EACH PAGE
+        # -----------------------------------------------------
+
+        for page_index, page in enumerate(reader.pages):
+
+            # Convert zero-based index into human-readable page number.
+            page_number = page_index + 1
+
+            try:
+                raw_text = page.extract_text()
+
+            except Exception as exc:
+                logger.warning(
+                    f"Could not extract text from page "
+                    f"{page_number}/{total_pages} of {path.name}: {exc}"
+                )
+                continue
+
+            # Skip blank pages and pages without extractable text.
+            if not raw_text or not raw_text.strip():
+                logger.warning(
+                    f"Page {page_number}/{total_pages}: "
+                    f"No extractable text — skipping"
+                )
+                continue
+
+            cleaned_text = raw_text.strip()
+
+            # -------------------------------------------------
+            # STEP 4: BUILD THE DOCUMENT AND METADATA
+            # -------------------------------------------------
+
+            document = {
                 "text": cleaned_text,
                 "metadata": {
-                    # source: just the filename, not the full path.
-                    # This appears in citations: "Source: machine_learning.pdf, page 3"
                     "source": path.name,
-                    # page: 1-indexed page number — matches what you see in a PDF viewer
                     "page": page_number,
-                    # file_path: full path, useful for debugging or re-opening the file
                     "file_path": str(path),
                 },
             }
-        )
+
+            documents.append(document)
+
+    # ---------------------------------------------------------
+    # STEP 5: LOG THE FINAL RESULT
+    # ---------------------------------------------------------
 
     logger.success(
-        f"  Loaded {len(documents)}/{total_pages} pages from {path.name}"
+        f"Loaded {len(documents)}/{total_pages} pages "
+        f"from {path.name}"
     )
 
     return documents
