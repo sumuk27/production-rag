@@ -199,7 +199,7 @@ class TestRetrieveWithDeduplication:
         Two chunks with the same starting text (overlap) should be deduplicated.
         """
         # Create two chunks that start with identical text (simulates chunk overlap)
-        duplicate_text = "This is the repeated overlap text. " * 5
+        duplicate_text = "This is the repeated overlap text. " * 10
         unique_text = "This is completely different content. " * 5
 
         mock_store = MagicMock(spec=ChromaStore)

@@ -94,7 +94,7 @@ class Embedder:
         # Store the embedding dimension for reference.
         # all-MiniLM-L6-v2 produces 384-dim vectors.
         # We retrieve it from the model so this works for any model.
-        self.embedding_dim: int = self._model.get_sentence_embedding_dimension()  # type: ignore[assignment]
+        self.embedding_dim: int = self._model.get_embedding_dimension()  # type: ignore[assignment]
 
         logger.success(
             f"Embedding model loaded: {self.model_name} "
