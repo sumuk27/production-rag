@@ -61,7 +61,7 @@ def _make_text_pdf(path: Path, pages: list[str]) -> None:
     minimal_pdf = b"""%PDF-1.4
 1 0 obj<</Type /Catalog /Pages 2 0 R>>endobj
 2 0 obj<</Type /Pages /Kids [3 0 R] /Count 1>>endobj
-3 0 obj<</Type /Page /Parent 2 0 R /Resources<</Font<</F1 4 0 R>>>> /MediaBox [0 0 612 792] /Contents 5 0 R>>endobj
+3 0 obj<</Type /Page /Parent 2 0 R /Resources<</Font<</F1 4 0 R>>>> /MediaBox [0 0 612 792] /Contents 5 0 R>>endobj  # noqa: E501
 4 0 obj<</Type /Font /Subtype /Type1 /BaseFont /Helvetica>>endobj
 5 0 obj<</Length 44>>
 stream

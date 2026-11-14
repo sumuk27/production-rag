@@ -95,3 +95,11 @@ models/
 *.bin
 *.pt
 *.safetensors
+
+# ---------------------------------------------------------------------------
+# SAMPLE & PERSONAL DOCUMENTS
+# ---------------------------------------------------------------------------
+
+# Local PDFs and Markdown documents used for RAG ingestion.
+# Keep these out of Git; users can add their own documents locally.
+data/documents/

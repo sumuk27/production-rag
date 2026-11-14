@@ -77,17 +77,23 @@ def sample_document() -> dict:
 class TestTokenChunkerBasic:
     """Tests for basic TokenChunker behavior."""
 
-    def test_chunk_document_returns_list(self, chunker: TokenChunker, sample_document: dict) -> None:
+    def test_chunk_document_returns_list(
+            self, chunker: TokenChunker, sample_document: dict
+            ) -> None:
         """chunk_document should always return a list."""
         result = chunker.chunk_document(sample_document)
         assert isinstance(result, list)
 
-    def test_chunk_document_returns_chunk_objects(self, chunker: TokenChunker, sample_document: dict) -> None:
+    def test_chunk_document_returns_chunk_objects(
+            self, chunker: TokenChunker, sample_document: dict
+            ) -> None:
         """Items in the returned list should be Chunk instances."""
         result = chunker.chunk_document(sample_document)
         assert all(isinstance(c, Chunk) for c in result)
 
-    def test_chunk_document_produces_chunks(self, chunker: TokenChunker, sample_document: dict) -> None:
+    def test_chunk_document_produces_chunks(
+            self, chunker: TokenChunker, sample_document: dict
+            ) -> None:
         """A non-trivial document should produce at least one chunk."""
         result = chunker.chunk_document(sample_document)
         assert len(result) >= 1
@@ -111,7 +117,9 @@ class TestTokenChunkerBasic:
 class TestTokenCounts:
     """Tests verifying chunk token counts respect the configured limits."""
 
-    def test_no_chunk_exceeds_chunk_size(self, chunker: TokenChunker, sample_document: dict) -> None:
+    def test_no_chunk_exceeds_chunk_size(
+            self, chunker: TokenChunker, sample_document: dict
+            ) -> None:
         """
         Every chunk's token_count should be <= chunk_size.
         We allow 1 extra token tolerance for edge cases in tokenization.

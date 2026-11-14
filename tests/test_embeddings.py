@@ -201,8 +201,8 @@ class TestSemanticProperties:
         vec_cooking = embedder.embed_query("how to bake chocolate cake")
 
         # Dot product as cosine similarity (vectors are normalized)
-        sim_related = sum(a * b for a, b in zip(vec_ml, vec_ai))
-        sim_unrelated = sum(a * b for a, b in zip(vec_ml, vec_cooking))
+        sim_related = sum(a * b for a, b in zip(vec_ml, vec_ai, strict=True))
+        sim_unrelated = sum(a * b for a, b in zip(vec_ml, vec_cooking, strict=True))
 
         assert sim_related > sim_unrelated, (
             f"Related texts similarity ({sim_related:.3f}) should be higher "
@@ -218,5 +218,5 @@ class TestSemanticProperties:
         vec1 = embedder.embed_query(text)
         vec2 = embedder.embed_query(text)
 
-        similarity = sum(a * b for a, b in zip(vec1, vec2))
+        similarity = sum(a * b for a, b in zip(vec1, vec2, strict=True))
         assert abs(similarity - 1.0) < 1e-5, f"Identical text similarity = {similarity}"

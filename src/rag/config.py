@@ -22,11 +22,10 @@ PRIORITY ORDER (highest to lowest):
   3. Default values defined right here in this file
 """
 
-from pathlib import Path  # Path is a modern, cross-platform way to handle file paths
+from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
 
 # ---------------------------------------------------------------------------
 # DIRECTORY LAYOUT (absolute paths, computed relative to this file)
@@ -96,16 +95,15 @@ class Settings(BaseSettings):
 
     # ---- Chunking Parameters ----
     # Target number of tokens per chunk.
-    # Why 600? It's a good balance: big enough to hold a complete thought,
+    # Why 180? It's a good balance: big enough to hold a complete thought,
     # small enough to fit many chunks in an LLM's context window.
-    chunk_size: int = Field(default=600, ge=100, le=2000, description="Target tokens per chunk")
+    chunk_size: int = Field(default=180, ge=100, le=2000, description="Target tokens per chunk")
 
     # How many tokens the end of one chunk shares with the start of the next.
     # Why overlap? A sentence may be split right at a chunk boundary. Without
-    # overlap, neither chunk would contain the full sentence. With 100-token
-    # overlap, the next chunk "backs up" 100 tokens to capture that context.
-    chunk_overlap: int = Field(default=100, ge=0, le=500, description="Token overlap between chunks")
-
+    # overlap, neither chunk would contain the full sentence. With 25-token
+    # overlap, the next chunk "backs up" 25 tokens to capture that context.
+    chunk_overlap: int = Field(default=25, ge=0, le=500, description="Token overlap between chunks")
     # The tiktoken encoding to use for counting tokens.
     # "cl100k_base" is the encoding used by GPT-4 and Gemini (approximately).
     tiktoken_encoding: str = Field(default="cl100k_base", description="Tiktoken encoding name")

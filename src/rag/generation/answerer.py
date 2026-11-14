@@ -177,7 +177,10 @@ class RAGAnswerer:
             logger.warning("No chunks provided — returning insufficient evidence response")
             return RAGResponse(
                 question=question,
-                answer="I don't have enough information in the provided documents to answer this question.",
+                answer=(
+                    "I don't have enough information in the provided documents "
+                    "to answer this question."
+                ),
                 sources=[],
                 chunks_used=[],
                 model=self.model_name,

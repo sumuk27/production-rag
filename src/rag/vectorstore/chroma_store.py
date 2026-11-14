@@ -257,7 +257,9 @@ class ChromaStore:
         distances = raw_results["distances"][0]
 
         results = []
-        for chunk_id, text, metadata, distance in zip(ids, documents, metadatas, distances):
+        for chunk_id, text, metadata, distance in zip(
+            ids, documents, metadatas, distances, strict=True
+            ):
             results.append(
                 {
                     "text": text,
