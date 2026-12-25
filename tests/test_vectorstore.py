@@ -235,3 +235,50 @@ class TestClear:
         store.add_chunks([(new_chunk, _make_dummy_vector(0.2))])
 
         assert store.count() == 1
+
+
+# ---------------------------------------------------------------------------
+# TESTS: persistence across restarts
+# ---------------------------------------------------------------------------
+class TestPersistence:
+    """Tests that ChromaStore persists data on disk across client restarts."""
+
+    def test_data_survives_reopen_and_reupsert_does_not_duplicate(
+        self, tmp_path
+    ) -> None:
+        """
+        Closing and reopening ChromaStore on the same directory should
+        preserve all chunks, metadata, and allow querying; re-upserting
+        the same chunks should not create duplicates.
+        """
+        import gc
+
+        db_dir = tmp_path / "chroma_persist"
+        collection = "persist_test"
+
+        chunk_a = _make_chunk("Persistent chunk A", source="alpha.md", page=1, idx=0)
+        chunk_b = _make_chunk("Persistent chunk B", source="beta.pdf", page=2, idx=1)
+        vec_a = _make_dummy_vector(0.1)
+        vec_b = _make_dummy_vector(1.2)
+
+        # First session: create store and add chunks
+        store_1 = ChromaStore(persist_directory=db_dir, collection_name=collection)
+        store_1.add_chunks([(chunk_a, vec_a), (chunk_b, vec_b)])
+        assert store_1.count() == 2
+
+        # Simulate application shutdown
+        del store_1
+        gc.collect()
+
+        # Second session: reopen store from the same directory
+        store_2 = ChromaStore(persist_directory=db_dir, collection_name=collection)
+        assert store_2.count() == 2
+
+        results = store_2.query(vec_a, top_k=2)
+        assert len(results) == 2
+        assert results[0]["text"] == "Persistent chunk A"
+        assert results[0]["metadata"]["source"] == "alpha.md"
+
+        # Re-upserting identical chunks after restart must not duplicate
+        store_2.add_chunks([(chunk_a, vec_a), (chunk_b, vec_b)])
+        assert store_2.count() == 2

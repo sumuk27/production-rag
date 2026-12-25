@@ -103,3 +103,9 @@ models/
 # Local PDFs and Markdown documents used for RAG ingestion.
 # Keep these out of Git; users can add their own documents locally.
 data/documents/
+
+# Temporary integration test databases
+chroma_test_db/
+
+# Temporary root-level test scripts
+/test_*.py

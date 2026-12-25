@@ -80,7 +80,7 @@ class Settings(BaseSettings):
     # gemini-1.5-flash: fast, cheap, great for development
     # gemini-1.5-pro:   slower, more capable, costs more
     gemini_model_name: str = Field(
-        default="gemini-1.5-flash",
+        default="gemini-3.5-flash-lite",
         description="Gemini model identifier",
     )
 

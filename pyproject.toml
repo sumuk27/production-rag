@@ -72,7 +72,7 @@ dependencies = [
     # google-generativeai: Official Python SDK for Google's Gemini models.
     # Gemini has a free tier (generous daily limits) — ideal for a learning project.
     # To use OpenAI instead, swap this for: openai>=1.40
-    "google-generativeai>=0.8",
+    "google-genai>=1.0",
 
     # --- Configuration & Secrets ---
     # python-dotenv: Reads key=value pairs from a .env file and loads them into
