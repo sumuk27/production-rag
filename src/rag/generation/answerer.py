@@ -275,11 +275,22 @@ class RAGAnswerer:
             else:
                 label = f"[Source {i}: {source}]"
 
-            similarity = chunk.get("similarity", 0.0)
+            similarity = chunk.get("similarity")
 
-            lines.append(
-                f"{label} (relevance: {similarity:.2%})"
-            )
+            if similarity is not None:
+                lines.append(
+                    f"{label} (relevance: {similarity:.2%})"
+                )
+            elif chunk.get("reranker_score") is not None:
+                lines.append(
+                    f"{label} (reranker score: {chunk['reranker_score']:.4f})"
+                )
+            elif chunk.get("bm25_score") is not None:
+                lines.append(
+                    f"{label} (bm25 score: {chunk['bm25_score']:.4f})"
+                )
+            else:
+                lines.append(label)
             lines.append(chunk.get("text", ""))
             lines.append("")
 

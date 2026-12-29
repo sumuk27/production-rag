@@ -23,6 +23,7 @@ PRIORITY ORDER (highest to lowest):
 """
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -112,6 +113,30 @@ class Settings(BaseSettings):
     # How many chunks to retrieve for each query.
     # Top-5 is a common default: enough context without overwhelming the LLM.
     retrieval_top_k: int = Field(default=5, ge=1, le=20, description="Number of chunks to retrieve")
+    retrieval_mode: Literal["semantic", "bm25", "hybrid"] = Field(
+        default="semantic",
+        description="Retrieval strategy: semantic, bm25, or hybrid",
+    )
+    reranking_enabled: bool = Field(
+        default=False,
+        description="Enable cross-encoder reranking after hybrid retrieval",
+    )
+    retrieval_candidate_k: int | None = Field(
+        default=None,
+        ge=1,
+        le=100,
+        description="Candidate pool size before fusion/reranking (None = auto)",
+    )
+    reranker_model_name: str = Field(
+        default="cross-encoder/ms-marco-MiniLM-L-6-v2",
+        description="Cross-encoder model identifier for reranking",
+    )
+    reranker_batch_size: int = Field(
+        default=32,
+        ge=1,
+        le=256,
+        description="Batch size for cross-encoder reranking",
+    )
 
     # ---- ChromaDB ----
     # The name of the ChromaDB collection (like a table in a relational database).

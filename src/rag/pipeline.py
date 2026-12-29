@@ -56,7 +56,12 @@ from rag.config import settings
 from rag.embeddings import Embedder
 from rag.generation.answerer import RAGAnswerer, RAGResponse
 from rag.ingestion import load_document
-from rag.retrieval import SemanticRetriever
+from rag.retrieval import (
+    BM25Retriever,
+    CrossEncoderReranker,
+    HybridRetriever,
+    SemanticRetriever,
+)
 from rag.vectorstore import ChromaStore
 
 # ---------------------------------------------------------------------------
@@ -67,6 +72,7 @@ from rag.vectorstore import ChromaStore
 # inside loops) so they appear in one place and are easy to update.
 
 SUPPORTED_EXTENSIONS: frozenset[str] = frozenset({".pdf", ".md", ".markdown"})
+SUPPORTED_RETRIEVAL_MODES: frozenset[str] = frozenset({"semantic", "bm25", "hybrid"})
 
 
 # ---------------------------------------------------------------------------
@@ -82,6 +88,8 @@ class PipelineStatus(TypedDict):
     chunks_stored: int
     embedding_model: str
     llm_model: str
+    retrieval_mode: str
+    reranking_enabled: bool
     data_dir: str
     chroma_dir: str
 
@@ -167,6 +175,9 @@ class RAGPipeline:
         self._embedder: Embedder | None = None
         self._store: ChromaStore | None = None
         self._retriever: SemanticRetriever | None = None
+        self._bm25_retriever: BM25Retriever | None = None
+        self._hybrid_retriever: HybridRetriever | None = None
+        self._reranker: CrossEncoderReranker | None = None
         self._answerer: RAGAnswerer | None = None
 
         logger.debug("RAGPipeline created (components not yet loaded)")
@@ -214,6 +225,33 @@ class RAGPipeline:
                 store=self._get_store(),
             )
         return self._retriever
+
+    def _get_bm25_retriever(self) -> BM25Retriever:
+        """Return the shared BM25Retriever instance, loading it on first call."""
+        if self._bm25_retriever is None:
+            logger.info("Initializing BM25Retriever...")
+            self._bm25_retriever = BM25Retriever(store=self._get_store())
+        return self._bm25_retriever
+
+    def _get_hybrid_retriever(self) -> HybridRetriever:
+        """Return the shared HybridRetriever instance, loading it on first call."""
+        if self._hybrid_retriever is None:
+            logger.info("Initializing HybridRetriever...")
+            self._hybrid_retriever = HybridRetriever(
+                semantic_retriever=self._get_retriever(),
+                bm25_retriever=self._get_bm25_retriever(),
+            )
+        return self._hybrid_retriever
+
+    def _get_reranker(self) -> CrossEncoderReranker:
+        """Return the shared CrossEncoderReranker instance, loading it on first call."""
+        if self._reranker is None:
+            logger.info("Initializing CrossEncoderReranker...")
+            self._reranker = CrossEncoderReranker(
+                model_name=settings.reranker_model_name,
+                batch_size=settings.reranker_batch_size,
+            )
+        return self._reranker
 
     def _get_answerer(self) -> RAGAnswerer:
         """
@@ -448,6 +486,11 @@ class RAGPipeline:
 
         result.chunks_stored = store.add_chunks(chunks_with_embeddings)
 
+        # Invalidate the cached BM25 index ONLY after ChromaDB has been
+        # successfully updated so the next BM25/hybrid query rebuilds lazily.
+        if self._bm25_retriever is not None:
+            self._bm25_retriever.invalidate()
+
         # --- Step 11: Finalise counts and return ---
         # files_indexed = files that made it all the way through the pipeline.
         # files_skipped = files_found - files_indexed (consistent by definition).
@@ -466,38 +509,39 @@ class RAGPipeline:
         question: str,
         top_k: int | None = None,
         min_similarity: float = 0.0,
+        retrieval_mode: str | None = None,
+        reranking: bool | None = None,
     ) -> RAGResponse:
         """
         Answer a natural-language question using the indexed documents.
 
         This is the QUERYING operation. It:
           1. Validates the input parameters.
-          2. Retrieves the most relevant chunks from ChromaDB.
-          3. Passes the chunks to Gemini to generate a cited answer.
-          4. Returns a RAGResponse with the answer, sources, and chunks.
+          2. Retrieves candidate chunks via the configured retrieval mode
+             (semantic, bm25, or hybrid).
+          3. Optionally reranks hybrid candidates with CrossEncoderReranker.
+          4. Passes the final chunks to Gemini to generate a cited answer.
+          5. Returns a RAGResponse with the answer, sources, and chunks.
 
         Args:
             question:       The user's question. Cannot be empty or whitespace.
             top_k:          Number of chunks to retrieve.
                             Must be a positive integer (≥ 1) if specified.
                             Defaults to settings.retrieval_top_k (5).
-            min_similarity: Filter out retrieved chunks below this cosine
-                            similarity score. Range: 0.0 (no filter) to 1.0
-                            (exact match only). Typical useful range: 0.3–0.6.
-                            Must be in [0.0, 1.0].
+            min_similarity: Filter out retrieved semantic chunks below this
+                            cosine similarity score in [0.0, 1.0].
+            retrieval_mode: Override settings.retrieval_mode
+                            ("semantic", "bm25", or "hybrid").
+            reranking:      Override settings.reranking_enabled (only applied
+                            when retrieval_mode == "hybrid").
 
         Returns:
-            RAGResponse with:
-              - .question:    The original question
-              - .answer:      Gemini's generated answer text
-              - .sources:     Unique source citations (filename, optional page)
-              - .chunks_used: The retrieved chunks that informed the answer
-              - .model:       The Gemini model used
-              - .format_with_sources(): Pretty-printed answer + source list
+            RAGResponse with answer, sources, chunks_used, citation_numbers,
+            and model.
 
         Raises:
-            ValueError: If the question is empty, top_k < 1, or
-                        min_similarity is outside [0.0, 1.0].
+            ValueError: If parameters are out of range or unsupported.
+            TypeError:  If top_k, min_similarity, or reranking have invalid types.
         """
         # --- Validate question ---
         if not isinstance(question, str) or not question.strip():
@@ -537,22 +581,85 @@ class RAGPipeline:
                 f"min_similarity must be between 0.0 and 1.0, got {min_similarity}"
             )
 
+        # --- Validate retrieval_mode and reranking ---
+        raw_mode = (
+            settings.retrieval_mode if retrieval_mode is None else retrieval_mode
+        )
+        if not isinstance(raw_mode, str):
+            raise TypeError(
+                f"retrieval_mode must be a string, got {type(raw_mode).__name__}"
+            )
+        mode = raw_mode.strip().lower()
+        if mode not in SUPPORTED_RETRIEVAL_MODES:
+            raise ValueError(
+                f"Unsupported retrieval_mode: {raw_mode!r}. "
+                f"Choose from: {sorted(SUPPORTED_RETRIEVAL_MODES)}"
+            )
+
+        use_reranking = (
+            settings.reranking_enabled if reranking is None else reranking
+        )
+        if not isinstance(use_reranking, bool):
+            raise TypeError(
+                f"reranking must be a bool or None, got {type(use_reranking).__name__}"
+            )
+
+        final_k = top_k if top_k is not None else settings.retrieval_top_k
+
         logger.info(
             f"Query: {question[:80]!r} "
-            f"(top_k={top_k or settings.retrieval_top_k}, "
-            f"min_similarity={min_similarity})"
+            f"(mode={mode}, reranking={use_reranking}, "
+            f"top_k={final_k}, min_similarity={min_similarity})"
         )
 
         # --- Retrieve relevant chunks ---
-        # retrieve_with_deduplication prevents the same overlapping text
-        # from appearing twice in the context window.
-        retriever = self._get_retriever()
-
-        retrieved_chunks = retriever.retrieve_with_deduplication(
-            query=question,
-            top_k=top_k,
-            min_similarity=min_similarity,
-        )
+        if mode == "semantic":
+            if use_reranking:
+                logger.warning(
+                    "Reranking is only supported in 'hybrid' mode — "
+                    "ignoring reranking for 'semantic' mode."
+                )
+            retriever = self._get_retriever()
+            retrieved_chunks = retriever.retrieve_with_deduplication(
+                query=question,
+                top_k=top_k,
+                min_similarity=min_similarity,
+            )
+        elif mode == "bm25":
+            if use_reranking:
+                logger.warning(
+                    "Reranking is only supported in 'hybrid' mode — "
+                    "ignoring reranking for 'bm25' mode."
+                )
+            bm25_retriever = self._get_bm25_retriever()
+            retrieved_chunks = bm25_retriever.retrieve(
+                query=question,
+                top_k=final_k,
+            )
+        else:
+            hybrid_retriever = self._get_hybrid_retriever()
+            candidate_k = settings.retrieval_candidate_k
+            if use_reranking:
+                pool_k = candidate_k or max(final_k * 2, final_k + 5)
+                candidates = hybrid_retriever.retrieve(
+                    query=question,
+                    top_k=pool_k,
+                    candidate_k=pool_k,
+                    min_similarity=min_similarity,
+                )
+                reranker = self._get_reranker()
+                retrieved_chunks = reranker.rerank(
+                    query=question,
+                    candidates=candidates,
+                    top_k=final_k,
+                )
+            else:
+                retrieved_chunks = hybrid_retriever.retrieve(
+                    query=question,
+                    top_k=final_k,
+                    candidate_k=candidate_k,
+                    min_similarity=min_similarity,
+                )
 
         # --- Generate the answer ---
         # RAGAnswerer handles the case of empty retrieved_chunks gracefully
@@ -597,6 +704,8 @@ class RAGPipeline:
                 else "not loaded"
             ),
             "llm_model": settings.gemini_model_name,
+            "retrieval_mode": settings.retrieval_mode,
+            "reranking_enabled": settings.reranking_enabled,
             "data_dir": str(settings.data_dir),
             "chroma_dir": str(settings.chroma_dir),
         }
@@ -643,18 +752,24 @@ def ask(
     question: str,
     top_k: int | None = None,
     min_similarity: float = 0.0,
+    retrieval_mode: str | None = None,
+    reranking: bool | None = None,
 ) -> RAGResponse:
     """
     Convenience wrapper: answer a question using a one-shot RAGPipeline.
 
     Equivalent to:
         pipeline = RAGPipeline()
-        return pipeline.query(question, top_k, min_similarity)
+        return pipeline.query(
+            question, top_k, min_similarity, retrieval_mode, reranking
+        )
 
     Args:
         question:       Natural-language question to answer.
         top_k:          Number of chunks to retrieve (default: settings.retrieval_top_k).
         min_similarity: Minimum cosine similarity filter (default: 0.0 = no filter).
+        retrieval_mode: Optional retrieval mode ("semantic", "bm25", "hybrid").
+        reranking:      Optional reranking override (applies to hybrid mode).
 
     Returns:
         RAGResponse with the generated answer and source citations.
@@ -665,4 +780,10 @@ def ask(
         print(response.format_with_sources())
     """
     pipeline = RAGPipeline()
-    return pipeline.query(question=question, top_k=top_k, min_similarity=min_similarity)
+    return pipeline.query(
+        question=question,
+        top_k=top_k,
+        min_similarity=min_similarity,
+        retrieval_mode=retrieval_mode,
+        reranking=reranking,
+    )

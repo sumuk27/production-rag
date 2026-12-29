@@ -282,3 +282,55 @@ class TestPersistence:
         # Re-upserting identical chunks after restart must not duplicate
         store_2.add_chunks([(chunk_a, vec_a), (chunk_b, vec_b)])
         assert store_2.count() == 2
+
+
+# ---------------------------------------------------------------------------
+# TESTS: get_all_documents
+# ---------------------------------------------------------------------------
+class TestGetAllDocuments:
+    """Tests for ChromaStore.get_all_documents()"""
+
+    def test_empty_collection_returns_empty_list(self, store: ChromaStore) -> None:
+        """get_all_documents() should return [] on an empty collection."""
+        assert store.get_all_documents() == []
+
+    def test_returns_all_persisted_chunks_with_ids_and_metadata(
+        self, tmp_path
+    ) -> None:
+        """
+        get_all_documents() should return every stored chunk's id, text, and
+        metadata, including after reopening PersistentClient.
+        """
+        import gc
+
+        db_dir = tmp_path / "chroma_get_all"
+        store_1 = ChromaStore(
+            persist_directory=db_dir,
+            collection_name="get_all_test",
+        )
+        chunk_1 = _make_chunk("First stored chunk", source="one.md", page=1, idx=0)
+        chunk_2 = _make_chunk("Second stored chunk", source="two.pdf", page=3, idx=1)
+
+        store_1.add_chunks([
+            (chunk_1, _make_dummy_vector(0.2)),
+            (chunk_2, _make_dummy_vector(1.1)),
+        ])
+
+        del store_1
+        gc.collect()
+
+        store_2 = ChromaStore(
+            persist_directory=db_dir,
+            collection_name="get_all_test",
+        )
+        docs = store_2.get_all_documents()
+
+        assert len(docs) == 2
+        by_text = {doc["text"]: doc for doc in docs}
+
+        assert by_text["First stored chunk"]["metadata"]["source"] == "one.md"
+        assert by_text["First stored chunk"]["id"] == ChromaStore._make_chunk_id(chunk_1)
+        assert by_text["Second stored chunk"]["metadata"]["source"] == "two.pdf"
+        assert by_text["Second stored chunk"]["metadata"]["page"] == 3
+        assert by_text["Second stored chunk"]["id"] == ChromaStore._make_chunk_id(chunk_2)
+        assert store_2.count() == 2

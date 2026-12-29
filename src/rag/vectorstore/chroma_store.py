@@ -300,6 +300,40 @@ class ChromaStore:
         """Return the total number of items in the collection."""
         return self._collection.count()
 
+    def get_all_documents(self) -> list[dict]:
+        """
+        Return all persisted chunks in the collection with their IDs,
+        text, and metadata.
+
+        This is a read-only operation used to build in-memory keyword
+        indexes (e.g. BM25) directly from ChromaDB as the single source
+        of truth.
+
+        Returns:
+            List of dicts, each containing:
+              - "id":       Deterministic chunk ID
+              - "text":     Stored chunk text
+              - "metadata": Stored chunk metadata dict
+        """
+        if self._collection.count() == 0:
+            return []
+
+        raw = self._collection.get(include=["documents", "metadatas"])
+        ids = raw.get("ids") or []
+        documents = raw.get("documents") or []
+        metadatas = raw.get("metadatas") or []
+
+        return [
+            {
+                "id": chunk_id,
+                "text": text or "",
+                "metadata": metadata or {},
+            }
+            for chunk_id, text, metadata in zip(
+                ids, documents, metadatas, strict=True
+            )
+        ]
+
     def clear(self) -> None:
         """
         Delete all items from the collection.

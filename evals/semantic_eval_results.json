@@ -1,0 +1,415 @@
+{
+  "dataset_version": "phase2_retrieval_eval_v1",
+  "retriever": "SemanticRetriever (retrieve_with_deduplication)",
+  "model_name": "all-MiniLM-L6-v2",
+  "collection_name": "rag_documents",
+  "total_chunks": 65,
+  "top_k": 5,
+  "validation": {
+    "valid": true,
+    "total_questions": 18,
+    "answerable_questions": 15,
+    "unsupported_questions": 3,
+    "unique_ids": 18
+  },
+  "total_questions": 18,
+  "answerable_questions": 15,
+  "unsupported_questions": 3,
+  "metrics": {
+    "recall_at_5": 0.8222,
+    "precision_at_5": 0.28,
+    "mrr_at_5": 0.8667,
+    "ndcg_at_5": 0.816
+  },
+  "category_metrics": {
+    "exact_keyword": {
+      "num_questions": 5,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.28,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.9839
+    },
+    "named_entity": {
+      "num_questions": 4,
+      "recall_at_5": 0.9167,
+      "precision_at_5": 0.3,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.8885
+    },
+    "paraphrased": {
+      "num_questions": 4,
+      "recall_at_5": 0.75,
+      "precision_at_5": 0.3,
+      "mrr_at_5": 0.75,
+      "ndcg_at_5": 0.75
+    },
+    "multi_chunk": {
+      "num_questions": 2,
+      "recall_at_5": 0.3333,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.3827
+    }
+  },
+  "answerable_results": [
+    {
+      "id": "q01",
+      "category": "exact_keyword",
+      "question": "What features are listed in the RAG Testing Document?",
+      "relevant_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58"
+      ],
+      "retrieved_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58",
+        "44c4f08a793c53c40ec829171eb1e685",
+        "2c5d31ae3fb4f3afd8ffa4a854b74268",
+        "f790cc5f5396397f5a27ca6c03db36be",
+        "4ef01df561350995ea62b76431a03c57"
+      ],
+      "top_similarity": 0.4263,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "q02",
+      "category": "exact_keyword",
+      "question": "In what year did Isaac Bashevis Singer emigrate to the US and win the Nobel Prize for literature?",
+      "relevant_chunk_ids": [
+        "d48b79f33c58e2f6ae8447eb97557909",
+        "54fef96872ee4fefdc4c21ce77b2c6ee"
+      ],
+      "retrieved_chunk_ids": [
+        "d48b79f33c58e2f6ae8447eb97557909",
+        "f07725d5cc7f085e1b01adaaab5e1218",
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "8b107581421ac68db58cf4da89255fb7",
+        "9d3fcdbc3fd532028700e1cbd8fbd718"
+      ],
+      "top_similarity": 0.649,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.9197
+    },
+    {
+      "id": "q03",
+      "category": "exact_keyword",
+      "question": "What is the primary and secondary stress in the word afternoon?",
+      "relevant_chunk_ids": [
+        "f39c5be9b8960fb3ff0bf93a73614840",
+        "2c5d31ae3fb4f3afd8ffa4a854b74268"
+      ],
+      "retrieved_chunk_ids": [
+        "2c5d31ae3fb4f3afd8ffa4a854b74268",
+        "f39c5be9b8960fb3ff0bf93a73614840",
+        "ec23f68e5713b65d8b416f70d92d0c93",
+        "71ee1566234261be49113c16c604d286",
+        "923f70543993a680323c4a69193109bf"
+      ],
+      "top_similarity": 0.658,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "q04",
+      "category": "exact_keyword",
+      "question": "What does the German word gleichgeschaltet refer to in the story?",
+      "relevant_chunk_ids": [
+        "8cc66efbc68c0c921cb830f400813612"
+      ],
+      "retrieved_chunk_ids": [
+        "8cc66efbc68c0c921cb830f400813612",
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "448721c04b4015de809db4b10a67fcec",
+        "44c4f08a793c53c40ec829171eb1e685",
+        "1c7dfa6490f600c1841515d620159689"
+      ],
+      "top_similarity": 0.362,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "q05",
+      "category": "named_entity",
+      "question": "Who is Abraham Mekheles and which daughter is getting married?",
+      "relevant_chunk_ids": [
+        "f07725d5cc7f085e1b01adaaab5e1218",
+        "4a7941359d5d41b951f2ab9ae8f6b7eb"
+      ],
+      "retrieved_chunk_ids": [
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "bebb5017afaea9d8b628698c5da05623",
+        "6353570b92a0aaa02f46fab23e028b0b",
+        "9c7832ee9e36f179eb37516c436ce918",
+        "f07725d5cc7f085e1b01adaaab5e1218"
+      ],
+      "top_similarity": 0.6021,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.8503
+    },
+    {
+      "id": "q06",
+      "category": "named_entity",
+      "question": "What happened to Gretl's two brothers during the war?",
+      "relevant_chunk_ids": [
+        "4e19789557ef6622d4388d08ab98a083"
+      ],
+      "retrieved_chunk_ids": [
+        "4e19789557ef6622d4388d08ab98a083",
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "def476c3a4573a13ae4c27e63ee51047",
+        "9c7832ee9e36f179eb37516c436ce918",
+        "228505f65810d3a859e618eb60cc7289"
+      ],
+      "top_similarity": 0.577,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "q07",
+      "category": "named_entity",
+      "question": "Who is Melekh the watchmaker and what happened to his daughter Raizel?",
+      "relevant_chunk_ids": [
+        "7dd92acc5e9920ff93fbeaa1873d8a59",
+        "73607389ead8b9b320e1e38d48b459a4",
+        "ce4b163e7db8f5bed0a59bc2ff046b3f"
+      ],
+      "retrieved_chunk_ids": [
+        "ce4b163e7db8f5bed0a59bc2ff046b3f",
+        "f86ddda181e3a05fbf7d67cc17fbface",
+        "7dd92acc5e9920ff93fbeaa1873d8a59",
+        "41c2f9092c5095868dac4377459a5fb2",
+        "16a37a1efb8dd839dca24a8c056b177d"
+      ],
+      "top_similarity": 0.522,
+      "recall_at_5": 0.6667,
+      "precision_at_5": 0.4,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.7039
+    },
+    {
+      "id": "q08",
+      "category": "named_entity",
+      "question": "What did the rabbi of Tarnow call Solomon Margolin in his Responsum when he was eleven?",
+      "relevant_chunk_ids": [
+        "f965bfa4035884426ab6dfe440ba2d13"
+      ],
+      "retrieved_chunk_ids": [
+        "f965bfa4035884426ab6dfe440ba2d13",
+        "b86af18315d7d0781472d9951ca787cd",
+        "301c3d60ce0b6af416799ac05efa9238",
+        "88ca264a018dad395df4c89c19eb00eb",
+        "8b107581421ac68db58cf4da89255fb7"
+      ],
+      "top_similarity": 0.5792,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "q09",
+      "category": "paraphrased",
+      "question": "Why did Solomon Margolin decide to take a cab instead of driving his own vehicle?",
+      "relevant_chunk_ids": [
+        "448721c04b4015de809db4b10a67fcec"
+      ],
+      "retrieved_chunk_ids": [
+        "88ca264a018dad395df4c89c19eb00eb",
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "d0bcad78b2cec39390be3f9f20e5cf45",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "8b107581421ac68db58cf4da89255fb7"
+      ],
+      "top_similarity": 0.6494,
+      "recall_at_5": 0.0,
+      "precision_at_5": 0.0,
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "id": "q10",
+      "category": "paraphrased",
+      "question": "How did Dr Margolin discover that he might have died in the street accident?",
+      "relevant_chunk_ids": [
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "228505f65810d3a859e618eb60cc7289"
+      ],
+      "retrieved_chunk_ids": [
+        "228505f65810d3a859e618eb60cc7289",
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "448721c04b4015de809db4b10a67fcec",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "8b107581421ac68db58cf4da89255fb7"
+      ],
+      "top_similarity": 0.686,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "q11",
+      "category": "paraphrased",
+      "question": "Why does Gretl insist on doing all the household chores herself despite her husband's income?",
+      "relevant_chunk_ids": [
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "f790cc5f5396397f5a27ca6c03db36be",
+        "bd5fde9a4b22e52e604929d07e0629ce"
+      ],
+      "retrieved_chunk_ids": [
+        "f790cc5f5396397f5a27ca6c03db36be",
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "bd5fde9a4b22e52e604929d07e0629ce",
+        "9c7832ee9e36f179eb37516c436ce918",
+        "def476c3a4573a13ae4c27e63ee51047"
+      ],
+      "top_similarity": 0.5332,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.6,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "q12",
+      "category": "paraphrased",
+      "question": "What is the main idea behind the Surrealism literary movement as described in the text?",
+      "relevant_chunk_ids": [
+        "56d1e866eaa4c2a01087224a69ba4c3f"
+      ],
+      "retrieved_chunk_ids": [
+        "56d1e866eaa4c2a01087224a69ba4c3f",
+        "9d52d44a62eef04440e27072f83016b2",
+        "3359df9bbe1f5cdbdfc00dd8cbe6dfa2",
+        "16a37a1efb8dd839dca24a8c056b177d",
+        "5a9dc261203583de7e6cab26a2a67150"
+      ],
+      "top_similarity": 0.6054,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "q13",
+      "category": "multi_chunk",
+      "question": "What happened to Abraham Zilberstein, Berish, Sorele, and Riva during the war?",
+      "relevant_chunk_ids": [
+        "bb5df2b705f2f6004478d748b07ae2ae",
+        "8cc66efbc68c0c921cb830f400813612",
+        "b39d951a0ef9ef21e3011b1a44a86666"
+      ],
+      "retrieved_chunk_ids": [
+        "b39d951a0ef9ef21e3011b1a44a86666",
+        "bb5df2b705f2f6004478d748b07ae2ae",
+        "8b107581421ac68db58cf4da89255fb7",
+        "44c4f08a793c53c40ec829171eb1e685",
+        "4e19789557ef6622d4388d08ab98a083"
+      ],
+      "top_similarity": 0.3985,
+      "recall_at_5": 0.6667,
+      "precision_at_5": 0.4,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.7654
+    },
+    {
+      "id": "q14",
+      "category": "multi_chunk",
+      "question": "What are Dr Margolin's physical appearance and personal principles?",
+      "relevant_chunk_ids": [
+        "9d3fcdbc3fd532028700e1cbd8fbd718",
+        "44c4f08a793c53c40ec829171eb1e685",
+        "448721c04b4015de809db4b10a67fcec"
+      ],
+      "retrieved_chunk_ids": [
+        "9d52d44a62eef04440e27072f83016b2",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "6353570b92a0aaa02f46fab23e028b0b",
+        "8b107581421ac68db58cf4da89255fb7",
+        "88264f9452ac404a22d2ddba8be1e64e"
+      ],
+      "top_similarity": 0.6387,
+      "recall_at_5": 0.0,
+      "precision_at_5": 0.0,
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "id": "q15",
+      "category": "exact_keyword",
+      "question": "What greeting function is shown in the Markdown document and what does it print?",
+      "relevant_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58"
+      ],
+      "retrieved_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58",
+        "bebb5017afaea9d8b628698c5da05623",
+        "4ef01df561350995ea62b76431a03c57",
+        "c731d34a2332c6d5a295fc397d3d7fab",
+        "b3306f836e0323c804bae6a72565710d"
+      ],
+      "top_similarity": 0.6246,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    }
+  ],
+  "unsupported_results": [
+    {
+      "id": "q16",
+      "category": "unsupported",
+      "question": "What is the capital city of Mars and how many moons does Jupiter have?",
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "94c14d17cb90b06a8e812a6330c6733f",
+        "73607389ead8b9b320e1e38d48b459a4",
+        "30af2f4b7e859302523ab6009ea0052a",
+        "b86af18315d7d0781472d9951ca787cd",
+        "142a2089ee793d41e4a69847d9410fc6"
+      ],
+      "top_similarity": 0.1137,
+      "note": "No relevant supporting chunks exist; excluded from answerable retrieval metrics."
+    },
+    {
+      "id": "q17",
+      "category": "unsupported",
+      "question": "What database engine does the sample Markdown document recommend for production?",
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58",
+        "bebb5017afaea9d8b628698c5da05623",
+        "8cc66efbc68c0c921cb830f400813612",
+        "f07725d5cc7f085e1b01adaaab5e1218",
+        "d48b79f33c58e2f6ae8447eb97557909"
+      ],
+      "top_similarity": 0.4747,
+      "note": "No relevant supporting chunks exist; excluded from answerable retrieval metrics."
+    },
+    {
+      "id": "q18",
+      "category": "unsupported",
+      "question": "In what year did Sylvia's groom graduate from Columbia University?",
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "b3306f836e0323c804bae6a72565710d",
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "301c3d60ce0b6af416799ac05efa9238",
+        "88264f9452ac404a22d2ddba8be1e64e",
+        "f790cc5f5396397f5a27ca6c03db36be"
+      ],
+      "top_similarity": 0.271,
+      "note": "No relevant supporting chunks exist; excluded from answerable retrieval metrics."
+    }
+  ]
+}

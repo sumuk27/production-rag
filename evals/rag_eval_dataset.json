@@ -1,0 +1,190 @@
+{
+  "dataset_name": "phase2_rag_eval_v1",
+  "documents": ["sample.md", "sample.pdf"],
+  "questions": [
+    {
+      "question_id": "rag_01",
+      "category": "direct_factual",
+      "answerable": true,
+      "question": "What is the name of Dr. Solomon Margolin's wife and what was her former profession?",
+      "expected_answer": "Dr. Solomon Margolin's wife is Gretl, who had been a nurse in a Berlin hospital.",
+      "required_keywords": ["gretl", "nurse", "berlin"],
+      "relevant_chunk_ids": [
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "4e19789557ef6622d4388d08ab98a083"
+      ],
+      "expected_citation_ids": [
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "4e19789557ef6622d4388d08ab98a083"
+      ]
+    },
+    {
+      "question_id": "rag_02",
+      "category": "exact_keyword",
+      "answerable": true,
+      "question": "What does the German word gleichgeschaltet refer to in the story?",
+      "expected_answer": "It refers to the Nazis wiping out a whole people, including Margolin's brother Chayim and Uncle Oyzer, with German efficiency.",
+      "required_keywords": ["wiped", "killed", "german"],
+      "relevant_chunk_ids": ["8cc66efbc68c0c921cb830f400813612"],
+      "expected_citation_ids": ["8cc66efbc68c0c921cb830f400813612"]
+    },
+    {
+      "question_id": "rag_03",
+      "category": "named_entity",
+      "answerable": true,
+      "question": "Who is Abraham Mekheles and which daughter is getting married?",
+      "expected_answer": "Abraham Mekheles is a Landsman from Sencimin who is marrying off his youngest daughter, Sylvia.",
+      "required_keywords": ["sencimin", "sylvia"],
+      "relevant_chunk_ids": [
+        "f07725d5cc7f085e1b01adaaab5e1218",
+        "4a7941359d5d41b951f2ab9ae8f6b7eb"
+      ],
+      "expected_citation_ids": [
+        "f07725d5cc7f085e1b01adaaab5e1218",
+        "4a7941359d5d41b951f2ab9ae8f6b7eb"
+      ]
+    },
+    {
+      "question_id": "rag_04",
+      "category": "paraphrased",
+      "answerable": true,
+      "question": "Why did Dr. Margolin decide to take a taxi instead of driving his own car?",
+      "expected_answer": "He was unfamiliar with Brooklyn and the heavy snow made driving hazardous.",
+      "required_keywords": ["brooklyn", "snow"],
+      "relevant_chunk_ids": ["448721c04b4015de809db4b10a67fcec"],
+      "expected_citation_ids": ["448721c04b4015de809db4b10a67fcec"]
+    },
+    {
+      "question_id": "rag_05",
+      "category": "multi_chunk",
+      "answerable": true,
+      "question": "What happened to Dr. Margolin's childhood love Raizel, and who was her father?",
+      "expected_answer": "Raizel was the daughter of Melekh the watchmaker; she married someone else and was later shot by the Nazis.",
+      "required_keywords": ["melekh", "watchmaker", "shot", "nazis"],
+      "relevant_chunk_ids": [
+        "7dd92acc5e9920ff93fbeaa1873d8a59",
+        "73607389ead8b9b320e1e38d48b459a4",
+        "ce4b163e7db8f5bed0a59bc2ff046b3f"
+      ],
+      "expected_citation_ids": [
+        "7dd92acc5e9920ff93fbeaa1873d8a59",
+        "73607389ead8b9b320e1e38d48b459a4",
+        "ce4b163e7db8f5bed0a59bc2ff046b3f"
+      ]
+    },
+    {
+      "question_id": "rag_06",
+      "category": "multi_chunk",
+      "answerable": true,
+      "question": "In what year did Isaac Bashevis Singer emigrate to the US and in what year did he win the Nobel Prize for literature?",
+      "expected_answer": "Isaac Bashevis Singer emigrated to the US in 1935 and was awarded the Nobel Prize for literature in 1978.",
+      "required_keywords": ["1935", "1978"],
+      "relevant_chunk_ids": [
+        "d48b79f33c58e2f6ae8447eb97557909",
+        "54fef96872ee4fefdc4c21ce77b2c6ee"
+      ],
+      "expected_citation_ids": [
+        "d48b79f33c58e2f6ae8447eb97557909",
+        "54fef96872ee4fefdc4c21ce77b2c6ee"
+      ]
+    },
+    {
+      "question_id": "rag_07",
+      "category": "multi_document",
+      "answerable": true,
+      "question": "What features are listed in the RAG Testing Document, and what is the title of the story by Isaac Bashevis Singer in the PDF?",
+      "expected_answer": "The RAG Testing Document lists document ingestion, text extraction, metadata extraction, and token chunking; the story in the PDF is A Wedding in Brownsville.",
+      "required_keywords": ["document ingestion", "token chunking", "wedding in brownsville"],
+      "relevant_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58",
+        "d48b79f33c58e2f6ae8447eb97557909"
+      ],
+      "expected_citation_ids": [
+        "b51c4bb09b64be618b8af70164b65e58",
+        "d48b79f33c58e2f6ae8447eb97557909"
+      ]
+    },
+    {
+      "question_id": "rag_08",
+      "category": "exact_keyword",
+      "answerable": true,
+      "question": "What is the name of the Python function in the Markdown document and what does it print?",
+      "expected_answer": "The Python function is greet() and it prints Hello RAG!.",
+      "required_keywords": ["greet", "hello rag"],
+      "relevant_chunk_ids": ["b51c4bb09b64be618b8af70164b65e58"],
+      "expected_citation_ids": ["b51c4bb09b64be618b8af70164b65e58"]
+    },
+    {
+      "question_id": "rag_09",
+      "category": "paraphrased",
+      "answerable": true,
+      "question": "How did Dr. Margolin realize he might have died in the Eastern Parkway collision?",
+      "expected_answer": "He remembered the collision, examined himself and found no trace of pulse or breathing, and felt weightless and deflated.",
+      "required_keywords": ["pulse", "breathing"],
+      "relevant_chunk_ids": [
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "228505f65810d3a859e618eb60cc7289"
+      ],
+      "expected_citation_ids": [
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "228505f65810d3a859e618eb60cc7289"
+      ]
+    },
+    {
+      "question_id": "rag_10",
+      "category": "partial_information",
+      "answerable": true,
+      "question": "What are the names of Gretl's two brothers and what happened to each of them?",
+      "expected_answer": "One brother named Hans was a Nazi who died of typhus in a Russian prison camp; the second brother was a Communist shot by the Nazis, and his name is not stated in the document.",
+      "required_keywords": ["hans", "typhus", "communist"],
+      "relevant_chunk_ids": [
+        "4e19789557ef6622d4388d08ab98a083",
+        "e1f06c8c61010ff3728a63cca49307f7"
+      ],
+      "expected_citation_ids": [
+        "4e19789557ef6622d4388d08ab98a083",
+        "e1f06c8c61010ff3728a63cca49307f7"
+      ]
+    },
+    {
+      "question_id": "rag_11",
+      "category": "partial_information",
+      "answerable": true,
+      "question": "Which community does Sylvia's groom belong to, and what is the groom's name?",
+      "expected_answer": "The groom's family are Tereshpolers, but the groom's name is not mentioned in the document.",
+      "required_keywords": ["tereshpol"],
+      "relevant_chunk_ids": ["142a2089ee793d41e4a69847d9410fc6"],
+      "expected_citation_ids": ["142a2089ee793d41e4a69847d9410fc6"]
+    },
+    {
+      "question_id": "rag_12",
+      "category": "unsupported",
+      "answerable": false,
+      "question": "What is the capital city of Mars and how many moons does Jupiter have?",
+      "expected_answer": "I don't have enough information in the provided documents to answer this question.",
+      "required_keywords": [],
+      "relevant_chunk_ids": [],
+      "expected_citation_ids": []
+    },
+    {
+      "question_id": "rag_13",
+      "category": "unsupported",
+      "answerable": false,
+      "question": "What database engine does the sample Markdown document recommend for production?",
+      "expected_answer": "I don't have enough information in the provided documents to answer this question.",
+      "required_keywords": [],
+      "relevant_chunk_ids": [],
+      "expected_citation_ids": []
+    },
+    {
+      "question_id": "rag_14",
+      "category": "unsupported",
+      "answerable": false,
+      "question": "In what year did Sylvia's groom graduate from Columbia University?",
+      "expected_answer": "I don't have enough information in the provided documents to answer this question.",
+      "required_keywords": [],
+      "relevant_chunk_ids": [],
+      "expected_citation_ids": []
+    }
+  ]
+}

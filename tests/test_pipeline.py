@@ -493,3 +493,164 @@ def test_pipeline_persistence_across_restarts_and_reindex(
     assert second_result.files_indexed == 1
     assert second_result.chunks_stored == stored_count
     assert pipeline_2.status()["chunks_stored"] == stored_count
+
+
+# ---------------------------------------------------------------------------
+# PHASE 2: HYBRID RETRIEVAL, RERANKING & LIFECYCLE INTEGRATION TESTS
+# ---------------------------------------------------------------------------
+
+def test_phase2_config_defaults():
+    """Default settings preserve Phase 1 semantic-first behavior."""
+    from rag.config import Settings
+
+    fresh = Settings(_env_file=None)
+    assert fresh.retrieval_mode == "semantic"
+    assert fresh.reranking_enabled is False
+    assert fresh.retrieval_candidate_k is None
+    assert fresh.reranker_model_name == "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    assert fresh.reranker_batch_size == 32
+
+
+@pytest.mark.parametrize(
+    ("mode", "reranking", "exc_type"),
+    [
+        ("invalid_mode", False, ValueError),
+        (123, False, TypeError),
+        ("hybrid", "yes", TypeError),
+    ],
+)
+def test_query_rejects_invalid_retrieval_mode_or_reranking(
+    mode, reranking, exc_type
+):
+    pipeline = RAGPipeline()
+    with pytest.raises(exc_type):
+        pipeline.query(
+            "valid question",
+            retrieval_mode=mode,
+            reranking=reranking,
+        )
+
+
+def test_pipeline_bm25_hybrid_reranked_empty_and_citation_preservation(
+    tmp_path,
+    monkeypatch,
+):
+    """
+    Integration test using real ChromaStore, BM25Retriever, HybridRetriever,
+    and RAGAnswerer (with mocked Gemini client and mocked CrossEncoder):
+      - Empty collection returns INSUFFICIENT_EVIDENCE_MESSAGE in bm25 & hybrid.
+      - Indexing populates ChromaDB and invalidates cached BM25 index.
+      - BM25, Hybrid, and Hybrid+Reranking modes all retrieve & cite properly.
+      - Reranking is NOT applied when retrieval_mode is 'semantic' or 'bm25'.
+      - Reopening ChromaDB in a new RAGPipeline preserves hybrid retrieval.
+    """
+    import gc
+    from unittest.mock import MagicMock
+
+    import rag.generation.answerer as answerer_module
+    import rag.retrieval.reranker as reranker_module
+    from rag.generation.answerer import INSUFFICIENT_EVIDENCE_MESSAGE
+
+    docs_dir = tmp_path / "docs"
+    docs_dir.mkdir()
+    db_dir = tmp_path / "chroma_phase2"
+
+    monkeypatch.setattr(pipeline_module.settings, "chroma_dir", db_dir)
+    monkeypatch.setattr(
+        pipeline_module.settings,
+        "chroma_collection_name",
+        "test_phase2_integration",
+    )
+    monkeypatch.setattr(answerer_module.settings, "google_api_key", "fake-key")
+
+    class DeterministicEmbedder:
+        model_name = "deterministic-embedder"
+
+        @staticmethod
+        def _vec(seed=0):
+            vec = [0.0] * 384
+            vec[seed % 384] = 1.0
+            return vec
+
+        def embed_chunks(self, chunks, show_progress=True):
+            return [(chunk, self._vec(i)) for i, chunk in enumerate(chunks)]
+
+        def embed_query(self, query):
+            return self._vec(0)
+
+    fake_gemini_client = MagicMock()
+    fake_gemini_client.models.generate_content.return_value = SimpleNamespace(
+        text="Answer grounded in [Source 1]."
+    )
+    monkeypatch.setattr(
+        answerer_module.genai, "Client", lambda api_key: fake_gemini_client
+    )
+    monkeypatch.setattr(pipeline_module, "Embedder", DeterministicEmbedder)
+
+    fake_cross_encoder = MagicMock()
+    # Give higher score to second candidate so reranker reorders them
+    fake_cross_encoder.predict.side_effect = (
+        lambda pairs, batch_size=32: [float(i) for i in range(len(pairs))]
+    )
+    monkeypatch.setattr(
+        reranker_module, "CrossEncoder", lambda name: fake_cross_encoder
+    )
+
+    pipeline = RAGPipeline()
+
+    # 1. Empty collection returns insufficient-evidence in both bm25 and hybrid
+    for empty_mode in ("bm25", "hybrid"):
+        empty_resp = pipeline.query("anything?", retrieval_mode=empty_mode)
+        assert empty_resp.answer == INSUFFICIENT_EVIDENCE_MESSAGE
+        assert empty_resp.sources == []
+        assert empty_resp.chunks_used == []
+
+    # 2. Index first document
+    (docs_dir / "doc1.md").write_text(
+        "Alpha keyword appears in the first document.",
+        encoding="utf-8",
+    )
+    res1 = pipeline.index(docs_dir)
+    assert res1.files_indexed == 1
+
+    # Query in BM25 mode builds index lazily (with similarity=None handled safely)
+    bm25_resp = pipeline.query("Alpha keyword", retrieval_mode="bm25", reranking=True)
+    assert "Answer grounded in [Source 1]." in bm25_resp.answer
+    assert bm25_resp.sources == [{"source": "doc1.md"}]
+    # Reranker must NOT be called for bm25 mode
+    fake_cross_encoder.predict.assert_not_called()
+
+    # Semantic mode with reranking=True must also ignore reranking
+    sem_resp = pipeline.query("Alpha", retrieval_mode="semantic", reranking=True)
+    assert sem_resp.sources == [{"source": "doc1.md"}]
+    fake_cross_encoder.predict.assert_not_called()
+
+    # 3. Add second document and re-index -> BM25 index must invalidate & see new term
+    (docs_dir / "doc2.md").write_text(
+        "Zebra unique keyword lives only in doc2.",
+        encoding="utf-8",
+    )
+    res2 = pipeline.index(docs_dir)
+    assert res2.files_indexed == 2
+
+    # Querying does NOT invalidate BM25 unnecessarily; new keyword is found
+    hyb_resp = pipeline.query("Zebra unique", retrieval_mode="hybrid", reranking=False)
+    assert hyb_resp.sources[0]["source"] == "doc2.md"
+    fake_cross_encoder.predict.assert_not_called()
+
+    # 4. Hybrid WITH reranking calls CrossEncoder and preserves citations
+    reranked_resp = pipeline.query(
+        "Alpha Zebra", retrieval_mode="hybrid", reranking=True, top_k=2
+    )
+    assert fake_cross_encoder.predict.call_count == 1
+    assert reranked_resp.citation_numbers == [1]
+    assert len(reranked_resp.chunks_used) == 1
+    assert "reranker_score" in reranked_resp.chunks_used[0]
+
+    # 5. Restart simulation: new RAGPipeline reopens ChromaDB in hybrid mode
+    del pipeline
+    gc.collect()
+
+    restarted = RAGPipeline()
+    restart_resp = restarted.query("Zebra", retrieval_mode="hybrid")
+    assert restart_resp.sources[0]["source"] == "doc2.md"

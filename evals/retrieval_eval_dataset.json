@@ -1,0 +1,161 @@
+{
+  "dataset_name": "phase2_retrieval_eval_v1",
+  "documents": ["sample.md", "sample.pdf"],
+  "total_chunks_in_collection": 65,
+  "questions": [
+    {
+      "id": "q01",
+      "category": "exact_keyword",
+      "answerable": true,
+      "question": "What features are listed in the RAG Testing Document?",
+      "relevant_chunk_ids": ["b51c4bb09b64be618b8af70164b65e58"]
+    },
+    {
+      "id": "q02",
+      "category": "exact_keyword",
+      "answerable": true,
+      "question": "In what year did Isaac Bashevis Singer emigrate to the US and win the Nobel Prize for literature?",
+      "relevant_chunk_ids": [
+        "d48b79f33c58e2f6ae8447eb97557909",
+        "54fef96872ee4fefdc4c21ce77b2c6ee"
+      ]
+    },
+    {
+      "id": "q03",
+      "category": "exact_keyword",
+      "answerable": true,
+      "question": "What is the primary and secondary stress in the word afternoon?",
+      "relevant_chunk_ids": [
+        "f39c5be9b8960fb3ff0bf93a73614840",
+        "2c5d31ae3fb4f3afd8ffa4a854b74268"
+      ]
+    },
+    {
+      "id": "q04",
+      "category": "exact_keyword",
+      "answerable": true,
+      "question": "What does the German word gleichgeschaltet refer to in the story?",
+      "relevant_chunk_ids": ["8cc66efbc68c0c921cb830f400813612"]
+    },
+    {
+      "id": "q05",
+      "category": "named_entity",
+      "answerable": true,
+      "question": "Who is Abraham Mekheles and which daughter is getting married?",
+      "relevant_chunk_ids": [
+        "f07725d5cc7f085e1b01adaaab5e1218",
+        "4a7941359d5d41b951f2ab9ae8f6b7eb"
+      ]
+    },
+    {
+      "id": "q06",
+      "category": "named_entity",
+      "answerable": true,
+      "question": "What happened to Gretl's two brothers during the war?",
+      "relevant_chunk_ids": ["4e19789557ef6622d4388d08ab98a083"]
+    },
+    {
+      "id": "q07",
+      "category": "named_entity",
+      "answerable": true,
+      "question": "Who is Melekh the watchmaker and what happened to his daughter Raizel?",
+      "relevant_chunk_ids": [
+        "7dd92acc5e9920ff93fbeaa1873d8a59",
+        "73607389ead8b9b320e1e38d48b459a4",
+        "ce4b163e7db8f5bed0a59bc2ff046b3f"
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "named_entity",
+      "answerable": true,
+      "question": "What did the rabbi of Tarnow call Solomon Margolin in his Responsum when he was eleven?",
+      "relevant_chunk_ids": ["f965bfa4035884426ab6dfe440ba2d13"]
+    },
+    {
+      "id": "q09",
+      "category": "paraphrased",
+      "answerable": true,
+      "question": "Why did Solomon Margolin decide to take a cab instead of driving his own vehicle?",
+      "relevant_chunk_ids": ["448721c04b4015de809db4b10a67fcec"]
+    },
+    {
+      "id": "q10",
+      "category": "paraphrased",
+      "answerable": true,
+      "question": "How did Dr Margolin discover that he might have died in the street accident?",
+      "relevant_chunk_ids": [
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "228505f65810d3a859e618eb60cc7289"
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "paraphrased",
+      "answerable": true,
+      "question": "Why does Gretl insist on doing all the household chores herself despite her husband's income?",
+      "relevant_chunk_ids": [
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "f790cc5f5396397f5a27ca6c03db36be",
+        "bd5fde9a4b22e52e604929d07e0629ce"
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "paraphrased",
+      "answerable": true,
+      "question": "What is the main idea behind the Surrealism literary movement as described in the text?",
+      "relevant_chunk_ids": ["56d1e866eaa4c2a01087224a69ba4c3f"]
+    },
+    {
+      "id": "q13",
+      "category": "multi_chunk",
+      "answerable": true,
+      "question": "What happened to Abraham Zilberstein, Berish, Sorele, and Riva during the war?",
+      "relevant_chunk_ids": [
+        "bb5df2b705f2f6004478d748b07ae2ae",
+        "8cc66efbc68c0c921cb830f400813612",
+        "b39d951a0ef9ef21e3011b1a44a86666"
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "multi_chunk",
+      "answerable": true,
+      "question": "What are Dr Margolin's physical appearance and personal principles?",
+      "relevant_chunk_ids": [
+        "9d3fcdbc3fd532028700e1cbd8fbd718",
+        "44c4f08a793c53c40ec829171eb1e685",
+        "448721c04b4015de809db4b10a67fcec"
+      ]
+    },
+    {
+      "id": "q15",
+      "category": "exact_keyword",
+      "answerable": true,
+      "question": "What greeting function is shown in the Markdown document and what does it print?",
+      "relevant_chunk_ids": ["b51c4bb09b64be618b8af70164b65e58"]
+    },
+    {
+      "id": "q16",
+      "category": "unsupported",
+      "answerable": false,
+      "question": "What is the capital city of Mars and how many moons does Jupiter have?",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "q17",
+      "category": "unsupported",
+      "answerable": false,
+      "question": "What database engine does the sample Markdown document recommend for production?",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "q18",
+      "category": "unsupported",
+      "answerable": false,
+      "question": "In what year did Sylvia's groom graduate from Columbia University?",
+      "relevant_chunk_ids": []
+    }
+  ]
+}

@@ -1,0 +1,637 @@
+{
+  "dataset_version": "phase2_rag_eval_v1",
+  "evaluation_timestamp": "2026-12-29T08:11:16.315897+00:00",
+  "retrieval_config": {
+    "mode": "hybrid_reranked",
+    "pipeline_mode": "hybrid",
+    "reranking_enabled": true,
+    "top_k": 5,
+    "embedding_model": "all-MiniLM-L6-v2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  },
+  "generation_model": "gemini-3.5-flash-lite",
+  "judge_model": null,
+  "prompt_version": "qa_prompt_v1",
+  "validation": {
+    "valid": true,
+    "total_questions": 14,
+    "answerable_questions": 11,
+    "unsupported_questions": 3
+  },
+  "aggregate_metrics": {
+    "total_evaluated": 14,
+    "errors": 0,
+    "answerable_count": 11,
+    "unsupported_count": 3,
+    "keyword_recall_baseline": 0.9091,
+    "normalized_exact_match": 0.0,
+    "manual_correctness": null,
+    "manual_faithfulness": null,
+    "manual_relevance": null,
+    "judge_faithfulness": null,
+    "judge_relevance": null,
+    "citation_precision": 0.7273,
+    "citation_coverage": 0.8333,
+    "invalid_citation_rate": 0.0,
+    "unsupported_claim_rate": null,
+    "correct_abstention_rate": 1.0,
+    "unsupported_answer_rate": 0.0,
+    "false_abstention_rate": 0.0909,
+    "avg_latency_ms": {
+      "retrieval": 54.7686,
+      "reranking": 864.8579,
+      "generation": 1113.7543,
+      "total": 2213.2264
+    }
+  },
+  "question_results": [
+    {
+      "question_id": "rag_01",
+      "category": "direct_factual",
+      "answerable": true,
+      "question": "What is the name of Dr. Solomon Margolin's wife and what was her former profession?",
+      "expected_answer": "Dr. Solomon Margolin's wife is Gretl, who had been a nurse in a Berlin hospital.",
+      "generated_answer": "I don't have enough information in the provided documents to answer this question. (The documents mention his wife's name is Gretl [Source 1, 5], but they do not state her former profession.)",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "142a2089ee793d41e4a69847d9410fc6",
+        "8b107581421ac68db58cf4da89255fb7",
+        "54fef96872ee4fefdc4c21ce77b2c6ee"
+      ],
+      "valid_citation_numbers": [
+        1,
+        5
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "54fef96872ee4fefdc4c21ce77b2c6ee"
+      ],
+      "abstained": true,
+      "keyword_recall": 0.3333,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 0.5,
+      "citation_coverage": 0.5,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 46.31,
+        "reranking": 2985.39,
+        "generation": 1221.19,
+        "total": 6768.78
+      }
+    },
+    {
+      "question_id": "rag_02",
+      "category": "exact_keyword",
+      "answerable": true,
+      "question": "What does the German word gleichgeschaltet refer to in the story?",
+      "expected_answer": "It refers to the Nazis wiping out a whole people, including Margolin's brother Chayim and Uncle Oyzer, with German efficiency.",
+      "generated_answer": "Based on the provided text, the German word *gleichgeschaltet* is used in reference to how \"they took a whole people and wiped them out with German efficiency\" [Source 1].",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "8cc66efbc68c0c921cb830f400813612",
+        "f39c5be9b8960fb3ff0bf93a73614840",
+        "44c4f08a793c53c40ec829171eb1e685",
+        "56d1e866eaa4c2a01087224a69ba4c3f",
+        "e1f06c8c61010ff3728a63cca49307f7"
+      ],
+      "valid_citation_numbers": [
+        1
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "8cc66efbc68c0c921cb830f400813612"
+      ],
+      "abstained": false,
+      "keyword_recall": 0.6667,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 55.79,
+        "reranking": 666.74,
+        "generation": 1560.29,
+        "total": 2282.95
+      }
+    },
+    {
+      "question_id": "rag_03",
+      "category": "named_entity",
+      "answerable": true,
+      "question": "Who is Abraham Mekheles and which daughter is getting married?",
+      "expected_answer": "Abraham Mekheles is a Landsman from Sencimin who is marrying off his youngest daughter, Sylvia.",
+      "generated_answer": "Based on the provided documents:\n\n* **Who is Abraham Mekheles:** He is a *Landsman* from Sencimin (associated with the Senciminer Society) and the father of the bride [Source 1, Source 2, Source 4]. \n* **Which daughter is getting married:** His youngest daughter, Sylvia [Source 1].",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "bebb5017afaea9d8b628698c5da05623",
+        "6353570b92a0aaa02f46fab23e028b0b",
+        "f07725d5cc7f085e1b01adaaab5e1218",
+        "bb5df2b705f2f6004478d748b07ae2ae"
+      ],
+      "valid_citation_numbers": [
+        1,
+        2,
+        4
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "bebb5017afaea9d8b628698c5da05623",
+        "f07725d5cc7f085e1b01adaaab5e1218"
+      ],
+      "abstained": false,
+      "keyword_recall": 1.0,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 0.6667,
+      "citation_coverage": 1.0,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 36.73,
+        "reranking": 663.47,
+        "generation": 1125.82,
+        "total": 1826.22
+      }
+    },
+    {
+      "question_id": "rag_04",
+      "category": "paraphrased",
+      "answerable": true,
+      "question": "Why did Dr. Margolin decide to take a taxi instead of driving his own car?",
+      "expected_answer": "He was unfamiliar with Brooklyn and the heavy snow made driving hazardous.",
+      "generated_answer": "Based on the provided text, Dr. Margolin decided to take a taxi instead of driving his own car because:\n\n* His car was in the garage [Source 1].\n* Unlike most of his colleagues who drove a Cadillac, he drove a different car [Source 1], and he was unfamiliar with Brooklyn while the heavy snow made driving hazardous [Source 1].",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "448721c04b4015de809db4b10a67fcec",
+        "d0bcad78b2cec39390be3f9f20e5cf45",
+        "88ca264a018dad395df4c89c19eb00eb",
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "3359df9bbe1f5cdbdfc00dd8cbe6dfa2"
+      ],
+      "valid_citation_numbers": [
+        1
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "448721c04b4015de809db4b10a67fcec"
+      ],
+      "abstained": false,
+      "keyword_recall": 1.0,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 46.46,
+        "reranking": 785.96,
+        "generation": 947.68,
+        "total": 1780.27
+      }
+    },
+    {
+      "question_id": "rag_05",
+      "category": "multi_chunk",
+      "answerable": true,
+      "question": "What happened to Dr. Margolin's childhood love Raizel, and who was her father?",
+      "expected_answer": "Raizel was the daughter of Melekh the watchmaker; she married someone else and was later shot by the Nazis.",
+      "generated_answer": "Based on the provided documents:\n\n* **Her father:** Raizel was the daughter of Melekh the watchmaker [Source 2, Source 3].\n* **What happened to her:** Solomon Margolin had heard that Raizel had married someone else and was later shot by the Nazis [Source 2]. However, Dr. Margolin later encounters Raizel herself in New York, leading him to realize she was told she was dead and causing him to ponder if she was in a state known as hovering in the World of Twilight (an Astral Body wandering in semi-consciousness detached from the flesh) [Source 1, Source 4].",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "41c2f9092c5095868dac4377459a5fb2",
+        "7dd92acc5e9920ff93fbeaa1873d8a59",
+        "73607389ead8b9b320e1e38d48b459a4",
+        "16a37a1efb8dd839dca24a8c056b177d",
+        "8b107581421ac68db58cf4da89255fb7"
+      ],
+      "valid_citation_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "41c2f9092c5095868dac4377459a5fb2",
+        "7dd92acc5e9920ff93fbeaa1873d8a59",
+        "73607389ead8b9b320e1e38d48b459a4",
+        "16a37a1efb8dd839dca24a8c056b177d"
+      ],
+      "abstained": false,
+      "keyword_recall": 1.0,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 0.5,
+      "citation_coverage": 0.6667,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 57.75,
+        "reranking": 748.11,
+        "generation": 1446.4,
+        "total": 2252.42
+      }
+    },
+    {
+      "question_id": "rag_06",
+      "category": "multi_chunk",
+      "answerable": true,
+      "question": "In what year did Isaac Bashevis Singer emigrate to the US and in what year did he win the Nobel Prize for literature?",
+      "expected_answer": "Isaac Bashevis Singer emigrated to the US in 1935 and was awarded the Nobel Prize for literature in 1978.",
+      "generated_answer": "Based on the provided documents:\n\n* Isaac Bashevis Singer emigrated to the US in 1935 [Source 1].\n* He won the Nobel Prize for literature in 1978 [Source 3].",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "d48b79f33c58e2f6ae8447eb97557909",
+        "f07725d5cc7f085e1b01adaaab5e1218",
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "2c5d31ae3fb4f3afd8ffa4a854b74268",
+        "f965bfa4035884426ab6dfe440ba2d13"
+      ],
+      "valid_citation_numbers": [
+        1,
+        3
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "d48b79f33c58e2f6ae8447eb97557909",
+        "54fef96872ee4fefdc4c21ce77b2c6ee"
+      ],
+      "abstained": false,
+      "keyword_recall": 1.0,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 23.17,
+        "reranking": 677.22,
+        "generation": 1041.13,
+        "total": 1741.63
+      }
+    },
+    {
+      "question_id": "rag_07",
+      "category": "multi_document",
+      "answerable": true,
+      "question": "What features are listed in the RAG Testing Document, and what is the title of the story by Isaac Bashevis Singer in the PDF?",
+      "expected_answer": "The RAG Testing Document lists document ingestion, text extraction, metadata extraction, and token chunking; the story in the PDF is A Wedding in Brownsville.",
+      "generated_answer": "Based on the provided documents:\n\n* **Features listed in the RAG testing document:**\n  * Document ingestion [Source 1]\n  * Text extraction [Source 1]\n  * Metadata extraction [Source 1]\n  * Token chunking [Source 1]\n\n* **Titles of stories/works by Isaac Bashevis Singer mentioned in the PDF:**\n  * *\"A Wedding in Brownsville\"* [Source 2]\n  * *\"The Seance and Other Stories\"* [Source 3]\n  * *\"The Slave\"* [Source 3]",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58",
+        "d48b79f33c58e2f6ae8447eb97557909",
+        "2c5d31ae3fb4f3afd8ffa4a854b74268",
+        "f07725d5cc7f085e1b01adaaab5e1218",
+        "fae1a5fc423b3dc3a032b6144d25f3da"
+      ],
+      "valid_citation_numbers": [
+        1,
+        2,
+        3
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58",
+        "d48b79f33c58e2f6ae8447eb97557909",
+        "2c5d31ae3fb4f3afd8ffa4a854b74268"
+      ],
+      "abstained": false,
+      "keyword_recall": 1.0,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 0.6667,
+      "citation_coverage": 1.0,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 71.25,
+        "reranking": 897.27,
+        "generation": 1430.94,
+        "total": 2399.63
+      }
+    },
+    {
+      "question_id": "rag_08",
+      "category": "exact_keyword",
+      "answerable": true,
+      "question": "What is the name of the Python function in the Markdown document and what does it print?",
+      "expected_answer": "The Python function is greet() and it prints Hello RAG!.",
+      "generated_answer": "Based on the provided documents:\n\n* **Function name:** `greet()` [Source 1]\n* **What it prints:** `\"Hello RAG!\"` [Source 1]",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58",
+        "c731d34a2332c6d5a295fc397d3d7fab",
+        "b3306f836e0323c804bae6a72565710d",
+        "56d1e866eaa4c2a01087224a69ba4c3f",
+        "d0bcad78b2cec39390be3f9f20e5cf45"
+      ],
+      "valid_citation_numbers": [
+        1
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58"
+      ],
+      "abstained": false,
+      "keyword_recall": 1.0,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 45.69,
+        "reranking": 710.97,
+        "generation": 772.62,
+        "total": 1529.42
+      }
+    },
+    {
+      "question_id": "rag_09",
+      "category": "paraphrased",
+      "answerable": true,
+      "question": "How did Dr. Margolin realize he might have died in the Eastern Parkway collision?",
+      "expected_answer": "He remembered the collision, examined himself and found no trace of pulse or breathing, and felt weightless and deflated.",
+      "generated_answer": "Based on the provided excerpts, Dr. Margolin realized he might have been the victim of the traffic collision on Eastern Parkway through the following steps:\n\n* He remembered witnessing the traffic collision involving a wounded man on a stretcher who looked strangely familiar to him [Source 1, Source 2, Source 3].\n* He began to examine himself as if he were one of his own patients and discovered he could find no trace of a pulse or breathing [Source 3].\n* He felt oddly deflated, as though a physical dimension were missing, with sensations of weight, muscular tension, and hidden bone aches all appearing to be gone [Source 3]. \n* These realizations led him to question, \"Can one die without knowing it?\" [Source 3].",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "6635d624ae8f3b304fc285370b71f4cb",
+        "228505f65810d3a859e618eb60cc7289",
+        "448721c04b4015de809db4b10a67fcec",
+        "88ca264a018dad395df4c89c19eb00eb"
+      ],
+      "valid_citation_numbers": [
+        1,
+        2,
+        3
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "6635d624ae8f3b304fc285370b71f4cb",
+        "228505f65810d3a859e618eb60cc7289"
+      ],
+      "abstained": false,
+      "keyword_recall": 1.0,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 0.6667,
+      "citation_coverage": 1.0,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 37.0,
+        "reranking": 597.64,
+        "generation": 1374.27,
+        "total": 2009.02
+      }
+    },
+    {
+      "question_id": "rag_10",
+      "category": "partial_information",
+      "answerable": true,
+      "question": "What are the names of Gretl's two brothers and what happened to each of them?",
+      "expected_answer": "One brother named Hans was a Nazi who died of typhus in a Russian prison camp; the second brother was a Communist shot by the Nazis, and his name is not stated in the document.",
+      "generated_answer": "Based on the provided documents, Gretl's two brothers were:\n* **Hans (the Nazi):** Suffered, and according to the context, one brother (who was a Nazi) died of typhus in a Russian prison camp [Source 1, Source 2]. \n* **The second brother (a Communist):** Was shot by the Nazis [Source 2].",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "4e19789557ef6622d4388d08ab98a083",
+        "9c7832ee9e36f179eb37516c436ce918",
+        "def476c3a4573a13ae4c27e63ee51047",
+        "228505f65810d3a859e618eb60cc7289"
+      ],
+      "valid_citation_numbers": [
+        1,
+        2
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "4e19789557ef6622d4388d08ab98a083"
+      ],
+      "abstained": false,
+      "keyword_recall": 1.0,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 82.3,
+        "reranking": 811.17,
+        "generation": 1114.07,
+        "total": 2007.71
+      }
+    },
+    {
+      "question_id": "rag_11",
+      "category": "partial_information",
+      "answerable": true,
+      "question": "Which community does Sylvia's groom belong to, and what is the groom's name?",
+      "expected_answer": "The groom's family are Tereshpolers, but the groom's name is not mentioned in the document.",
+      "generated_answer": "Based on the provided documents:\n\n* **Groom's community:** The Tereshpolers [Source 2, Source 5].\n* **Groom's name:** The provided documents do not contain the name of the groom.",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "4ef01df561350995ea62b76431a03c57",
+        "cd88052d6297b08986739d2808ee019c",
+        "301c3d60ce0b6af416799ac05efa9238",
+        "142a2089ee793d41e4a69847d9410fc6",
+        "94c14d17cb90b06a8e812a6330c6733f"
+      ],
+      "valid_citation_numbers": [
+        2,
+        5
+      ],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [
+        "cd88052d6297b08986739d2808ee019c",
+        "94c14d17cb90b06a8e812a6330c6733f"
+      ],
+      "abstained": false,
+      "keyword_recall": 1.0,
+      "normalized_exact_match": 0.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": 0.0,
+      "citation_coverage": 0.0,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 48.18,
+        "reranking": 606.29,
+        "generation": 1096.91,
+        "total": 1751.51
+      }
+    },
+    {
+      "question_id": "rag_12",
+      "category": "unsupported",
+      "answerable": false,
+      "question": "What is the capital city of Mars and how many moons does Jupiter have?",
+      "expected_answer": "I don't have enough information in the provided documents to answer this question.",
+      "generated_answer": "I don't have enough information in the provided documents to answer this question.",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "30af2f4b7e859302523ab6009ea0052a",
+        "b86af18315d7d0781472d9951ca787cd",
+        "73607389ead8b9b320e1e38d48b459a4",
+        "9c7832ee9e36f179eb37516c436ce918",
+        "142a2089ee793d41e4a69847d9410fc6"
+      ],
+      "valid_citation_numbers": [],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [],
+      "abstained": true,
+      "keyword_recall": null,
+      "normalized_exact_match": 1.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": null,
+      "citation_coverage": null,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 132.02,
+        "reranking": 726.96,
+        "generation": 792.77,
+        "total": 1651.88
+      }
+    },
+    {
+      "question_id": "rag_13",
+      "category": "unsupported",
+      "answerable": false,
+      "question": "What database engine does the sample Markdown document recommend for production?",
+      "expected_answer": "I don't have enough information in the provided documents to answer this question.",
+      "generated_answer": "I don't have enough information in the provided documents to answer this question.",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "b51c4bb09b64be618b8af70164b65e58",
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "4ef01df561350995ea62b76431a03c57",
+        "8cc66efbc68c0c921cb830f400813612",
+        "d48b79f33c58e2f6ae8447eb97557909"
+      ],
+      "valid_citation_numbers": [],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [],
+      "abstained": true,
+      "keyword_recall": null,
+      "normalized_exact_match": 1.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": null,
+      "citation_coverage": null,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 42.44,
+        "reranking": 663.87,
+        "generation": 796.71,
+        "total": 1503.19
+      }
+    },
+    {
+      "question_id": "rag_14",
+      "category": "unsupported",
+      "answerable": false,
+      "question": "In what year did Sylvia's groom graduate from Columbia University?",
+      "expected_answer": "I don't have enough information in the provided documents to answer this question.",
+      "generated_answer": "I don't have enough information in the provided documents to answer this question.",
+      "error": null,
+      "retrieved_chunk_ids": [
+        "4ef01df561350995ea62b76431a03c57",
+        "301c3d60ce0b6af416799ac05efa9238",
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "b3306f836e0323c804bae6a72565710d",
+        "142a2089ee793d41e4a69847d9410fc6"
+      ],
+      "valid_citation_numbers": [],
+      "invalid_citation_numbers": [],
+      "cited_chunk_ids": [],
+      "abstained": true,
+      "keyword_recall": null,
+      "normalized_exact_match": 1.0,
+      "manual_correctness": null,
+      "manual_faithfulness": null,
+      "manual_relevance": null,
+      "unsupported_claim_rate": null,
+      "judge_faithfulness": null,
+      "judge_relevance": null,
+      "citation_precision": null,
+      "citation_coverage": null,
+      "invalid_citation_rate": 0.0,
+      "latency_ms": {
+        "retrieval": 41.67,
+        "reranking": 566.95,
+        "generation": 871.76,
+        "total": 1480.54
+      }
+    }
+  ]
+}

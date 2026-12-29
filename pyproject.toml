@@ -68,6 +68,10 @@ dependencies = [
     # vectors using approximate nearest-neighbor algorithms.
     "chromadb>=0.5",
 
+    # --- Keyword Retrieval (Phase 2) ---
+    # rank-bm25: Pure-Python BM25Okapi implementation for lexical search.
+    "rank-bm25>=0.2.2",
+
     # --- LLM Integration ---
     # google-generativeai: Official Python SDK for Google's Gemini models.
     # Gemini has a free tier (generous daily limits) — ideal for a learning project.

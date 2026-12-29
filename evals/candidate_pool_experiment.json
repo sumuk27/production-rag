@@ -1,0 +1,262 @@
+{
+  "rag_01_comparison": {
+    "pool_10": {
+      "candidate_pool_size": 10,
+      "semantic_candidate_ids": [
+        "8b107581421ac68db58cf4da89255fb7",
+        "301c3d60ce0b6af416799ac05efa9238",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "b86af18315d7d0781472d9951ca787cd",
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "9d52d44a62eef04440e27072f83016b2",
+        "88ca264a018dad395df4c89c19eb00eb",
+        "88264f9452ac404a22d2ddba8be1e64e",
+        "94c14d17cb90b06a8e812a6330c6733f",
+        "c731d34a2332c6d5a295fc397d3d7fab"
+      ],
+      "bm25_candidate_ids": [
+        "9d52d44a62eef04440e27072f83016b2",
+        "142a2089ee793d41e4a69847d9410fc6",
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "b86af18315d7d0781472d9951ca787cd",
+        "00e1b1a7cd6470b6e9072ebece96cff3",
+        "d0bcad78b2cec39390be3f9f20e5cf45",
+        "226ff57891307f68fadf81c43f51e5f5",
+        "6635d624ae8f3b304fc285370b71f4cb",
+        "228505f65810d3a859e618eb60cc7289"
+      ],
+      "rrf_candidate_ids": [
+        "9d52d44a62eef04440e27072f83016b2",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "b86af18315d7d0781472d9951ca787cd",
+        "8b107581421ac68db58cf4da89255fb7",
+        "142a2089ee793d41e4a69847d9410fc6",
+        "301c3d60ce0b6af416799ac05efa9238",
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "00e1b1a7cd6470b6e9072ebece96cff3",
+        "88ca264a018dad395df4c89c19eb00eb"
+      ],
+      "candidate_pool_recall": 0.5,
+      "final_reranked_top5_ids": [
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "142a2089ee793d41e4a69847d9410fc6",
+        "8b107581421ac68db58cf4da89255fb7",
+        "54fef96872ee4fefdc4c21ce77b2c6ee"
+      ],
+      "final_reranked_top5": [
+        {
+          "rank": 1,
+          "id": "4a7941359d5d41b951f2ab9ae8f6b7eb",
+          "reranker_score": 1.48178,
+          "rrf_score": 0.015873
+        },
+        {
+          "rank": 2,
+          "id": "5bdaa3a2752c4fa28ffea4308abc5a3e",
+          "reranker_score": 0.980506,
+          "rrf_score": 0.031498
+        },
+        {
+          "rank": 3,
+          "id": "142a2089ee793d41e4a69847d9410fc6",
+          "reranker_score": 0.70859,
+          "rrf_score": 0.016129
+        },
+        {
+          "rank": 4,
+          "id": "8b107581421ac68db58cf4da89255fb7",
+          "reranker_score": 0.238621,
+          "rrf_score": 0.016393
+        },
+        {
+          "rank": 5,
+          "id": "54fef96872ee4fefdc4c21ce77b2c6ee",
+          "reranker_score": 0.181734,
+          "rrf_score": 0.015385
+        }
+      ],
+      "tracked_positions": {
+        "semantic": {
+          "page1_gretl_margolin": 5,
+          "page3_berlin_nurse": null,
+          "page2_his_wife_gretl": null
+        },
+        "bm25": {
+          "page1_gretl_margolin": null,
+          "page3_berlin_nurse": null,
+          "page2_his_wife_gretl": 3
+        },
+        "rrf_pool": {
+          "page1_gretl_margolin": 8,
+          "page3_berlin_nurse": null,
+          "page2_his_wife_gretl": 7
+        },
+        "reranked_top5": {
+          "page1_gretl_margolin": 5,
+          "page3_berlin_nurse": null,
+          "page2_his_wife_gretl": 1
+        }
+      },
+      "reranking_latency_ms": 671.08
+    },
+    "pool_20": {
+      "candidate_pool_size": 20,
+      "semantic_candidate_ids": [
+        "8b107581421ac68db58cf4da89255fb7",
+        "301c3d60ce0b6af416799ac05efa9238",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "b86af18315d7d0781472d9951ca787cd",
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "9d52d44a62eef04440e27072f83016b2",
+        "88ca264a018dad395df4c89c19eb00eb",
+        "88264f9452ac404a22d2ddba8be1e64e",
+        "94c14d17cb90b06a8e812a6330c6733f",
+        "c731d34a2332c6d5a295fc397d3d7fab",
+        "d4ed19ee6dbef06a71822c0a7284fe8b",
+        "2594ccd75fa39e178913c6affb5e2b56",
+        "6353570b92a0aaa02f46fab23e028b0b",
+        "d0bcad78b2cec39390be3f9f20e5cf45",
+        "7dd92acc5e9920ff93fbeaa1873d8a59",
+        "228505f65810d3a859e618eb60cc7289",
+        "73607389ead8b9b320e1e38d48b459a4",
+        "142a2089ee793d41e4a69847d9410fc6",
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "f965bfa4035884426ab6dfe440ba2d13"
+      ],
+      "bm25_candidate_ids": [
+        "9d52d44a62eef04440e27072f83016b2",
+        "142a2089ee793d41e4a69847d9410fc6",
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "b86af18315d7d0781472d9951ca787cd",
+        "00e1b1a7cd6470b6e9072ebece96cff3",
+        "d0bcad78b2cec39390be3f9f20e5cf45",
+        "226ff57891307f68fadf81c43f51e5f5",
+        "6635d624ae8f3b304fc285370b71f4cb",
+        "228505f65810d3a859e618eb60cc7289",
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "bebb5017afaea9d8b628698c5da05623",
+        "4c649485653c74aded12f7a6ae92f7b9",
+        "94c14d17cb90b06a8e812a6330c6733f",
+        "b39d951a0ef9ef21e3011b1a44a86666",
+        "448721c04b4015de809db4b10a67fcec",
+        "8b107581421ac68db58cf4da89255fb7",
+        "6353570b92a0aaa02f46fab23e028b0b",
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "f965bfa4035884426ab6dfe440ba2d13"
+      ],
+      "rrf_candidate_ids": [
+        "9d52d44a62eef04440e27072f83016b2",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "b86af18315d7d0781472d9951ca787cd",
+        "54fef96872ee4fefdc4c21ce77b2c6ee",
+        "8b107581421ac68db58cf4da89255fb7",
+        "142a2089ee793d41e4a69847d9410fc6",
+        "d0bcad78b2cec39390be3f9f20e5cf45",
+        "94c14d17cb90b06a8e812a6330c6733f",
+        "228505f65810d3a859e618eb60cc7289",
+        "6353570b92a0aaa02f46fab23e028b0b",
+        "e1f06c8c61010ff3728a63cca49307f7",
+        "f965bfa4035884426ab6dfe440ba2d13",
+        "301c3d60ce0b6af416799ac05efa9238",
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "00e1b1a7cd6470b6e9072ebece96cff3",
+        "88ca264a018dad395df4c89c19eb00eb",
+        "226ff57891307f68fadf81c43f51e5f5",
+        "88264f9452ac404a22d2ddba8be1e64e",
+        "6635d624ae8f3b304fc285370b71f4cb",
+        "c731d34a2332c6d5a295fc397d3d7fab"
+      ],
+      "candidate_pool_recall": 0.5,
+      "final_reranked_top5_ids": [
+        "4a7941359d5d41b951f2ab9ae8f6b7eb",
+        "5bdaa3a2752c4fa28ffea4308abc5a3e",
+        "142a2089ee793d41e4a69847d9410fc6",
+        "8b107581421ac68db58cf4da89255fb7",
+        "54fef96872ee4fefdc4c21ce77b2c6ee"
+      ],
+      "final_reranked_top5": [
+        {
+          "rank": 1,
+          "id": "4a7941359d5d41b951f2ab9ae8f6b7eb",
+          "reranker_score": 1.48178,
+          "rrf_score": 0.015873
+        },
+        {
+          "rank": 2,
+          "id": "5bdaa3a2752c4fa28ffea4308abc5a3e",
+          "reranker_score": 0.980506,
+          "rrf_score": 0.031498
+        },
+        {
+          "rank": 3,
+          "id": "142a2089ee793d41e4a69847d9410fc6",
+          "reranker_score": 0.70859,
+          "rrf_score": 0.02895
+        },
+        {
+          "rank": 4,
+          "id": "8b107581421ac68db58cf4da89255fb7",
+          "reranker_score": 0.238621,
+          "rrf_score": 0.02938
+        },
+        {
+          "rank": 5,
+          "id": "54fef96872ee4fefdc4c21ce77b2c6ee",
+          "reranker_score": 0.181734,
+          "rrf_score": 0.029469
+        }
+      ],
+      "tracked_positions": {
+        "semantic": {
+          "page1_gretl_margolin": 5,
+          "page3_berlin_nurse": null,
+          "page2_his_wife_gretl": null
+        },
+        "bm25": {
+          "page1_gretl_margolin": 11,
+          "page3_berlin_nurse": null,
+          "page2_his_wife_gretl": 3
+        },
+        "rrf_pool": {
+          "page1_gretl_margolin": 4,
+          "page3_berlin_nurse": null,
+          "page2_his_wife_gretl": 14
+        },
+        "reranked_top5": {
+          "page1_gretl_margolin": 5,
+          "page3_berlin_nurse": null,
+          "page2_his_wife_gretl": 1
+        }
+      },
+      "reranking_latency_ms": 1209.35
+    }
+  },
+  "full_retrieval_dataset_comparison": {
+    "pool_10": {
+      "candidate_pool_size": 10,
+      "candidate_pool_recall": 0.9556,
+      "recall_at_5": 0.9333,
+      "precision_at_5": 0.32,
+      "mrr_at_5": 0.8667,
+      "ndcg_at_5": 0.8649,
+      "avg_rerank_latency_ms": 666.13
+    },
+    "pool_20": {
+      "candidate_pool_size": 20,
+      "candidate_pool_recall": 0.9778,
+      "recall_at_5": 0.9333,
+      "precision_at_5": 0.32,
+      "mrr_at_5": 0.88,
+      "ndcg_at_5": 0.8649,
+      "avg_rerank_latency_ms": 1034.36
+    }
+  },
+  "page2_chunk_inspection": {
+    "id": "4a7941359d5d41b951f2ab9ae8f6b7eb",
+    "text": "22/KALEIDOSCOPE\nbeen a time when he had gone regularly to the meetings of\nthe Senciminer Society, had accepted positions in their\nranks, and had attended all the parties. Now Abraham\nMekheles was marrying of f his youngest daughter , Sylvia.\nThe minute the invitation arrived, Gretl had announced\nher decision: she was not going to let herself be carted off\nto a wedding somewhere out in the wilds of Brownsville. If\nhe, Solomon, wanted to go and gorge himself on all kinds\nof greasy food, coming home at three o\u2019clock in the morning,\nthat was his prerogative.\nDr Margolin admitted to himself that his wife was right.\nWhen would he get a chance to sleep? He had to be at the\nhospital early Monday morning. Moreover he was on a strict\nfat-free"
+  }
+}
